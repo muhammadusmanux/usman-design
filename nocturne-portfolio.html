@@ -1,0 +1,2340 @@
+<!DOCTYPE html>
+<!-- (c) 2026 Muhammad Usman. All rights reserved. Please do not copy or reuse this design, text or code. See LICENSE.txt. Original: https://muhammadusmanux.github.io/usman-design/ -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nocturne — UI/UX Case Study & Final Screens</title>
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="images/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/caveat-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Outfit';font-style:normal;font-weight:300 800;font-display:swap;src:url(fonts/outfit-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Caveat';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/caveat-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"></noscript>
+<style>
+/* ═══ RESET & VARIABLES ═══ */
+:root {
+  --bg: #0C0A06;
+  --bg-elevated: #141210;
+  --cream: #F4EFE4;
+  --cream-dim: #EDE7D9;
+  --parch: #FAF6ED;
+  --burg: #3D1E1E;
+  --burg-deep: #2A1111;
+  --gold: #C4A747;
+  --gold-dim: #A08A3A;
+  --gold-bright: #D4B957;
+  --emerald: #2D4A3F;
+  --emerald-light: #3A6355;
+  --charcoal: #1A1A1A;
+  --ink: #2C2820;
+  --mid: #655F53;
+  --mid-2: #A09888;
+  --rule: rgba(196,167,71,.15);
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --body: 'Lora', Georgia, serif;
+  --mono: 'IBM Plex Mono', monospace;
+  --sans: 'DM Sans', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ═══ SMOOTH LOADER ═══ */
+
+
+/* ═══ GLOBAL ═══ */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+@media (max-width: 768px) { .container { padding: 0 24px; } }
+
+/* ═══ NAV ═══ */
+.nav {
+  display: none;
+}
+.nav.scrolled {
+  background: rgba(12,10,6,.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--rule);
+}
+.nav-brand {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none;
+}
+.nav-mark {
+  width: 32px; height: 32px;
+  border: 1.5px solid var(--gold);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--serif);
+  font-size: 16px; font-weight: 700;
+  color: var(--gold);
+}
+.nav-name {
+  font-family: var(--sans);
+  font-size: 14px; font-weight: 600;
+  color: var(--cream);
+  letter-spacing: .02em;
+}
+.nav-links { display: flex; gap: 32px; }
+.nav-links a {
+  font-family: var(--mono);
+  font-size: 11px; font-weight: 500;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--mid-2);
+  text-decoration: none;
+  transition: color .3s;
+}
+.nav-links a:hover { color: var(--gold); }
+@media (max-width: 768px) {
+  .nav { padding: 16px 24px; }
+  .nav-links { gap: 20px; }
+  .nav-links a { font-size: 10px; }
+}
+
+
+/* ═══ STICKY RIGHT SIDEBAR ═══ */
+.side-nav {
+  position: fixed;
+  right: 28px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.side-nav-item {
+  padding: 8px 14px;
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--mid);
+  opacity: .35;
+  text-decoration: none;
+  transition: all .4s ease;
+  position: relative;
+  border-radius: 6px;
+  border-left: 2px solid transparent;
+}
+.side-nav-item.active {
+  opacity: 1;
+  color: var(--gold);
+  background: rgba(196,167,71,.08);
+  border-left-color: var(--gold);
+}
+@media (max-width: 1400px) { .side-nav { display: none; } }
+
+/* ═══ HERO COVER split layout with device mockup ═══ */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  text-align: left;
+  padding: 120px 48px 80px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 560px;
+}
+.hero-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 500px;
+}
+.hero-mockup {
+  width: 480px;
+  background: var(--bg-elevated);
+  border-radius: 14px;
+  border: 1px solid rgba(196,167,71,.1);
+  overflow: hidden;
+  box-shadow: 0 40px 80px rgba(0,0,0,.5), 0 0 0 1px rgba(196,167,71,.08);
+}
+.hero-mockup-bar {
+  height: 28px;
+  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  border-bottom: 1px solid rgba(255,255,255,.04);
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  gap: 5px;
+}
+.hero-mockup-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.hero-mockup-dot:nth-child(1) { background: rgba(255,80,80,.4); }
+.hero-mockup-dot:nth-child(2) { background: rgba(255,200,50,.4); }
+.hero-mockup-dot:nth-child(3) { background: rgba(80,200,80,.4); }
+.hero-mockup-screen {
+  aspect-ratio: 16/10;
+}
+.hero-mockup-screen svg { width: 100%; height: 100%; display: block; }
+.hero-mockup-label {
+  padding: 12px 16px;
+  border-top: 1px solid rgba(196,167,71,.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.hero-mockup-name {
+  font-family: var(--serif);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cream);
+}
+.hero-mockup-num {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--gold);
+  opacity: .5;
+}
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 40px;
+  }
+  .hero-visual { order: -1; min-height: auto; }
+  .hero-mockup { width: 100%; max-width: 480px; }
+  .hero-inner { max-width: 100%; margin: 0 auto; }
+  .hero-meta-row { justify-content: center; }
+}
+
+.hero-old-replaced { display:none; }
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center;
+  padding: 120px 48px 80px;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 35%, rgba(196,167,71,.05), transparent),
+    radial-gradient(circle at 20% 80%, rgba(61,30,30,.2), transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(45,74,63,.1), transparent 50%);
+  pointer-events: none;
+}
+.hero-inner { position: relative; z-index: 2; max-width: 860px; }
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 20px;
+  border: 1px solid var(--rule);
+  border-radius: 100px;
+  font-family: var(--mono);
+  font-size: 11px; font-weight: 500;
+  letter-spacing: .15em; text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 40px;
+  opacity: 0; animation: fadeUp .8s ease forwards .3s;
+}
+.hero-badge::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  animation: badgePulse 2s ease-in-out infinite;
+}
+@keyframes badgePulse {
+  0%, 100% { opacity: .4; }
+  50% { opacity: 1; }
+}
+
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(60px, 9vw, 120px);
+  font-weight: 700;
+  line-height: .9;
+  letter-spacing: -.04em;
+  color: var(--cream);
+  margin-bottom: 24px;
+  opacity: 0; animation: fadeUp .8s ease forwards .5s;
+}
+.hero h1 em {
+  font-style: italic;
+  background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-family: var(--body);
+  font-size: 19px; line-height: 1.8;
+  color: var(--mid-2);
+  max-width: 540px;
+  margin: 0 auto 48px;
+  opacity: 0; animation: fadeUp .8s ease forwards .7s;
+}
+
+.hero-meta-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 40px; flex-wrap: wrap;
+  opacity: 0; animation: fadeUp .8s ease forwards .9s;
+}
+.hero-meta-item { text-align: center; }
+.hero-meta-val {
+  font-family: var(--serif);
+  font-size: 32px; font-weight: 700;
+  color: var(--cream);
+  display: block; line-height: 1.1;
+}
+.hero-meta-lbl {
+  font-family: var(--mono);
+  font-size: 10px; font-weight: 500;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--mid); margin-top: 4px;
+}
+.hero-meta-divider {
+  width: 1px; height: 36px;
+  background: var(--rule);
+}
+
+.hero-scroll {
+  position: absolute; bottom: 40px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  opacity: 0; animation: fadeUp .8s ease forwards 1.2s;
+}
+.hero-scroll-line {
+  width: 1px; height: 40px;
+  background: linear-gradient(180deg, var(--gold), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: .3; transform: scaleY(1); }
+  50% { opacity: .8; transform: scaleY(1.2); }
+}
+.hero-scroll-text {
+  font-family: var(--mono);
+  font-size: 9px; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--mid);
+}
+
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══ 3D MOCKUP BANNER ═══ */
+.mockup-banner {
+  padding: 0 0 120px;
+  position: relative; overflow: hidden;
+}
+.mockup-stage {
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto;
+  perspective: 1200px;
+}
+.mockup-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 32px;
+  padding: 40px 48px;
+}
+@media (max-width: 900px) {
+  .mockup-grid { grid-template-columns: 1fr; gap: 48px; padding: 40px 24px; }
+}
+.mockup-card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--bg-elevated);
+  border: 1px solid rgba(196,167,71,.1);
+  transition: transform .6s cubic-bezier(.22,1,.36,1), box-shadow .6s ease;
+  transform-style: preserve-3d;
+}
+.mockup-card:nth-child(1) {
+  transform: perspective(1000px) rotateY(4deg) rotateX(2deg);
+}
+.mockup-card:nth-child(2) {
+  transform: perspective(1000px) rotateY(0deg) rotateX(0deg) scale(1.04);
+  z-index: 2;
+  box-shadow: 0 40px 80px rgba(0,0,0,.4), 0 0 0 1px rgba(196,167,71,.15);
+}
+.mockup-card:nth-child(3) {
+  transform: perspective(1000px) rotateY(-4deg) rotateX(2deg);
+}
+
+
+.mockup-topbar {
+  height: 28px;
+  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  border-bottom: 1px solid rgba(255,255,255,.04);
+  display: flex; align-items: center;
+  padding: 0 12px; gap: 5px;
+}
+.mockup-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.12);
+}
+.mockup-dot:first-child { background: rgba(255,80,80,.4); }
+.mockup-dot:nth-child(2) { background: rgba(255,200,50,.4); }
+.mockup-dot:nth-child(3) { background: rgba(80,200,80,.4); }
+
+.mockup-screen {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+.mockup-screen svg { width: 100%; height: 100%; display: block; }
+
+.mockup-label {
+  padding: 16px 20px;
+  border-top: 1px solid rgba(196,167,71,.08);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.mockup-label-name {
+  font-family: var(--serif);
+  font-size: 16px; font-weight: 600;
+  color: var(--cream);
+}
+.mockup-label-num {
+  font-family: var(--mono);
+  font-size: 10px; font-weight: 500;
+  letter-spacing: .1em;
+  color: var(--gold); opacity: .6;
+}
+
+/* Glow behind center card */
+.mockup-glow {
+  position: absolute;
+  width: 400px; height: 400px;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(196,167,71,.06), transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ═══ SECTION SHARED ═══ */
+.section { padding: 120px 0; position: relative; }
+
+.section-light {
+  background: var(--cream);
+  color: var(--ink);
+}
+.section-dark {
+  background: var(--bg);
+  color: var(--cream);
+}
+.section-dark::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.sec-label {
+  font-family: var(--mono);
+  font-size: 11px; font-weight: 600;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+  display: flex; align-items: center; gap: 12px;
+}
+.sec-label::before {
+  content: ''; width: 24px; height: 1px;
+  background: currentColor;
+}
+.section-light .sec-label { color: var(--burg); }
+
+.sec-title {
+  font-family: var(--serif);
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 700; line-height: 1.08;
+  letter-spacing: -.03em;
+  margin-bottom: 20px;
+}
+.section-dark .sec-title { color: var(--cream); }
+.section-light .sec-title { color: var(--charcoal); }
+.sec-title em {
+  font-style: italic;
+}
+.section-dark .sec-title em { color: var(--gold); }
+.section-light .sec-title em { color: var(--burg); }
+
+.sec-desc {
+  font-family: var(--body);
+  font-size: 17px; line-height: 1.8;
+  max-width: 640px;
+  margin-bottom: 64px;
+}
+.section-dark .sec-desc { color: var(--mid-2); }
+.section-light .sec-desc { color: var(--mid); }
+
+/* ═══ OVERVIEW SECTION ═══ */
+.overview-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+@media (max-width: 900px) { .overview-grid { grid-template-columns: 1fr; gap: 40px; } }
+
+.overview-text h3 {
+  font-family: var(--serif);
+  font-size: 28px; font-weight: 700;
+  color: var(--charcoal);
+  margin-bottom: 16px;
+}
+.overview-text p {
+  font-family: var(--body);
+  font-size: 16px; line-height: 1.8;
+  color: var(--mid);
+  margin-bottom: 24px;
+}
+.overview-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.overview-detail-label {
+  font-family: var(--mono);
+  font-size: 10px; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--burg); opacity: .6;
+  margin-bottom: 4px;
+}
+.overview-detail-value {
+  font-family: var(--sans);
+  font-size: 15px; font-weight: 500;
+  color: var(--charcoal);
+}
+
+.overview-role {
+  background: var(--parch);
+  border: 1px solid rgba(196,167,71,.12);
+  border-radius: 16px;
+  padding: 36px 32px;
+}
+.overview-role h4 {
+  font-family: var(--serif);
+  font-size: 22px; font-weight: 700;
+  color: var(--charcoal);
+  margin-bottom: 20px;
+}
+.role-list {
+  list-style: none;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.role-list li {
+  display: flex; align-items: center; gap: 12px;
+  font-family: var(--sans);
+  font-size: 15px; color: var(--ink);
+}
+.role-dot {
+  width: 6px; height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ═══ PROBLEM CARDS ═══ */
+.problem-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+@media (max-width: 768px) { .problem-grid { grid-template-columns: 1fr; } }
+
+.problem-card {
+  background: rgba(244,239,228,.04);
+  border: 1px solid rgba(196,167,71,.1);
+  border-radius: 16px;
+  padding: 36px 32px;
+  position: relative;
+  overflow: hidden;
+  transition: transform .4s ease, border-color .4s;
+}
+.problem-card:hover {
+  border-color: rgba(196,167,71,.25);
+}
+.problem-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0;
+  width: 3px; height: 100%;
+  background: var(--gold);
+  opacity: .4;
+  border-radius: 3px 0 0 3px;
+}
+.problem-num {
+  font-family: var(--mono);
+  font-size: 10px; font-weight: 600;
+  color: var(--gold);
+  letter-spacing: .1em;
+  margin-bottom: 14px; opacity: .5;
+}
+.problem-quote {
+  font-family: var(--serif);
+  font-size: 20px; font-weight: 600;
+  font-style: italic;
+  color: var(--cream);
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+.problem-explain {
+  font-size: 14px; color: var(--mid-2);
+  line-height: 1.75;
+}
+
+/* ═══ SOLUTION FEATURES ═══ */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  position: relative; z-index: 1;
+}
+@media (max-width: 900px) { .features-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .features-grid { grid-template-columns: 1fr; } }
+
+.feature-card {
+  background: rgba(244,239,228,.03);
+  border: 1px solid rgba(196,167,71,.08);
+  border-radius: 16px;
+  padding: 32px 28px;
+  transition: all .5s cubic-bezier(.22,1,.36,1);
+}
+.feature-card:hover {
+  background: rgba(244,239,228,.06);
+  border-color: rgba(196,167,71,.2);
+  transform: translateY(-6px);
+  box-shadow: 0 24px 60px rgba(0,0,0,.3);
+}
+.feature-icon {
+  width: 44px; height: 44px;
+  border: 1.5px solid var(--gold);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; margin-bottom: 20px;
+  background: rgba(196,167,71,.06);
+}
+.feature-name {
+  font-family: var(--serif);
+  font-size: 22px; font-weight: 700;
+  color: var(--cream);
+  margin-bottom: 8px;
+}
+.feature-desc {
+  font-size: 14px; color: var(--mid-2); line-height: 1.75;
+}
+
+/* ═══ USER FLOW ═══ */
+.flow-steps {
+  display: flex; flex-direction: column;
+  gap: 0; position: relative; z-index: 1;
+}
+.flow-step {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 24px;
+  padding-bottom: 48px;
+  position: relative;
+}
+.flow-step:last-child { padding-bottom: 0; }
+.flow-step::before {
+  content: '';
+  position: absolute;
+  left: 27px; top: 56px; bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--gold), rgba(196,167,71,.05));
+}
+.flow-step:last-child::before { display: none; }
+.flow-num {
+  width: 56px; height: 56px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--serif);
+  font-size: 20px; font-weight: 700;
+  color: var(--gold);
+  background: var(--cream);
+  position: relative; z-index: 2;
+  flex-shrink: 0;
+}
+.section-light .flow-num { background: var(--cream); }
+.flow-content { padding-top: 6px; }
+.flow-title {
+  font-family: var(--serif);
+  font-size: 24px; font-weight: 700;
+  color: var(--charcoal);
+  margin-bottom: 8px;
+}
+.flow-desc {
+  font-size: 15px; color: var(--mid);
+  line-height: 1.8; max-width: 580px;
+}
+
+/* ═══ FULL-WIDTH MOCKUP BAND ═══ */
+.mockup-band {
+  padding: 100px 0;
+  background: var(--bg-elevated);
+  position: relative; overflow: hidden;
+}
+.mockup-band::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 50% 60% at 30% 50%, rgba(196,167,71,.04), transparent),
+    radial-gradient(ellipse 50% 60% at 70% 50%, rgba(45,74,63,.04), transparent);
+  pointer-events: none;
+}
+.mockup-band-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 48px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+@media (max-width: 900px) {
+  .mockup-band-inner { grid-template-columns: 1fr; }
+}
+.mockup-band-text { position: relative; z-index: 2; }
+.mockup-band-text h3 {
+  font-family: var(--serif);
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 700; line-height: 1.1;
+  color: var(--cream);
+  margin-bottom: 16px;
+}
+.mockup-band-text h3 em { font-style: italic; color: var(--gold); }
+.mockup-band-text p {
+  font-family: var(--body);
+  font-size: 16px; line-height: 1.8;
+  color: var(--mid-2);
+}
+
+.mockup-band-visual {
+  position: relative;
+  perspective: 800px;
+}
+.mockup-float {
+  background: var(--bg);
+  border: 1px solid rgba(196,167,71,.12);
+  border-radius: 12px;
+  overflow: hidden;
+  transform: perspective(800px) rotateY(-6deg) rotateX(3deg);
+  box-shadow: 0 40px 80px rgba(0,0,0,.4), 0 0 0 1px rgba(196,167,71,.08);
+  transition: transform .6s cubic-bezier(.22,1,.36,1);
+}
+.mockup-float:hover {
+  transform: perspective(800px) rotateY(-2deg) rotateX(1deg);
+}
+.mockup-float .mockup-topbar {
+  border-bottom: 1px solid rgba(196,167,71,.06);
+}
+.mockup-float svg { width: 100%; display: block; }
+
+/* ═══ DESIGN SYSTEM ═══ */
+.ds-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+.ds-card {
+  background: var(--parch);
+  border: 1px solid rgba(196,167,71,.12);
+  border-radius: 14px;
+  padding: 28px 24px;
+}
+.ds-card-title {
+  font-family: var(--serif);
+  font-size: 20px; font-weight: 700;
+  color: var(--charcoal);
+  margin-bottom: 16px;
+}
+.swatch-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.swatch-item { display: flex; flex-direction: column; align-items: center; }
+.swatch {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  border: 1px solid rgba(0,0,0,.06);
+}
+.swatch-label {
+  font-family: var(--mono);
+  font-size: 9px; color: var(--mid);
+  margin-top: 6px; text-align: center; width: 48px;
+}
+
+.type-sample { margin-bottom: 14px; }
+.type-name {
+  font-family: var(--mono);
+  font-size: 9px; color: var(--mid);
+  letter-spacing: .1em; text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.type-preview-serif {
+  font-family: var(--serif);
+  font-size: 26px; font-weight: 700;
+  color: var(--charcoal); line-height: 1.2;
+}
+.type-preview-body {
+  font-family: var(--body);
+  font-size: 15px; color: var(--ink); line-height: 1.6;
+}
+.type-preview-mono {
+  font-family: var(--mono);
+  font-size: 12px; color: var(--mid);
+}
+
+/* ═══ WIREFRAMES ═══ */
+.wireframe-section {
+  background: #FAFCFA;
+  padding: 120px 0;
+  position: relative; overflow: hidden;
+}
+.wireframe-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(0deg, rgba(45,74,63,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(45,74,63,.05) 1px, transparent 1px);
+  background-size: 20px 20px;
+  pointer-events: none;
+}
+.wireframe-section .sec-label { color: var(--emerald); }
+.wireframe-section .sec-title { color: var(--charcoal); }
+.wireframe-section .sec-title em { color: var(--emerald); }
+.wireframe-section .sec-desc { color: var(--mid); }
+
+.wf-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 48px;
+  position: relative; z-index: 1;
+}
+@media (max-width: 900px) { .wf-grid { grid-template-columns: 1fr; } }
+
+.wf-item { display: flex; flex-direction: column; gap: 20px; }
+.wf-frame {
+  background: #fff;
+  border: 1.5px solid rgba(45,74,63,.12);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0,0,0,.05);
+  transition: transform .4s ease, box-shadow .4s;
+}
+.wf-frame:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(0,0,0,.08);
+}
+.wf-frame-bar {
+  height: 28px;
+  background: linear-gradient(180deg, #F8F8F6, #F0EFEB);
+  border-bottom: 1px solid rgba(45,74,63,.08);
+  display: flex; align-items: center;
+  padding: 0 10px; gap: 5px;
+}
+.wf-frame-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: rgba(45,74,63,.15);
+}
+.wf-svg { width: 100%; display: block; }
+
+.wf-label {
+  display: flex; align-items: center; gap: 12px;
+}
+.wf-num-label {
+  font-family: var(--mono);
+  font-size: 11px; font-weight: 600;
+  color: var(--emerald); letter-spacing: .1em;
+  opacity: .6;
+}
+.wf-name-label {
+  font-family: var(--serif);
+  font-size: 20px; font-weight: 700;
+  color: var(--charcoal);
+}
+
+/* ═══ DIVIDER ═══ */
+.ornament {
+  display: flex; align-items: center; justify-content: center;
+  gap: 16px; padding: 48px 0;
+}
+.ornament-line {
+  width: 60px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.ornament-diamond {
+  width: 6px; height: 6px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+/* ═══ OUTCOME / CTA ═══ */
+.outcome-section {
+  padding: 120px 0;
+  background: var(--bg);
+  position: relative;
+  text-align: center;
+}
+.outcome-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 50%, rgba(196,167,71,.04), transparent);
+  pointer-events: none;
+}
+.outcome-inner {
+  position: relative; z-index: 2;
+  max-width: 700px; margin: 0 auto;
+}
+.outcome-inner .sec-label { justify-content: center; }
+.outcome-inner .sec-title { text-align: center; }
+.outcome-stats {
+  display: flex; justify-content: center;
+  gap: 64px; flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+.outcome-stat { text-align: center; }
+.outcome-stat-val {
+  font-family: var(--serif);
+  font-size: 48px; font-weight: 700;
+  color: var(--gold); line-height: 1;
+  margin-bottom: 6px;
+}
+.outcome-stat-lbl {
+  font-family: var(--mono);
+  font-size: 10px; font-weight: 500;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--mid);
+}
+.outcome-note {
+  font-family: var(--body);
+  font-size: 17px; line-height: 1.8;
+  color: var(--mid-2);
+  font-style: italic;
+}
+
+/* ═══ FOOTER ═══ */
+.footer {
+  background: var(--bg);
+  padding: 48px 48px 36px;
+  border-top: 1px solid var(--rule);
+  display: flex; align-items: center; justify-content: space-between;
+}
+@media (max-width: 768px) {
+  .footer { flex-direction: column; gap: 16px; text-align: center; padding: 36px 24px; }
+}
+.footer-left {
+  display: flex; align-items: center; gap: 12px;
+}
+.footer-mark {
+  width: 28px; height: 28px;
+  border: 1.5px solid var(--gold);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--serif);
+  font-size: 14px; font-weight: 700;
+  color: var(--gold);
+}
+.footer-credit {
+  font-family: var(--mono);
+  font-size: 12px; color: var(--mid);
+}
+.footer-right {
+  font-family: var(--mono);
+  font-size: 11px; color: var(--mid);
+  letter-spacing: .08em;
+}
+
+/* ═══ SCROLL REVEAL ═══ */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: .1s; }
+.reveal-delay-2 { transition-delay: .2s; }
+.reveal-delay-3 { transition-delay: .3s; }
+.reveal-delay-4 { transition-delay: .35s; }
+.reveal-delay-5 { transition-delay: .4s; }
+
+/* ═══ FINAL SCREENS SECTION ═══ */
+.screens-hero {
+  padding: 120px 48px 60px;
+  text-align: center;
+  position: relative;
+}
+.screens-hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 50% at 50% 40%, rgba(196,167,71,.06), transparent),
+    radial-gradient(circle at 20% 80%, rgba(61,30,30,.2), transparent 50%);
+  pointer-events: none;
+}
+.screens-hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--mono); font-size: 11px; font-weight: 500;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--gold);
+  margin-bottom: 28px;
+}
+.screens-hero-badge::before, .screens-hero-badge::after {
+  content: ''; width: 20px; height: 1px; background: var(--gold); opacity: .5;
+}
+.screens-hero h2 {
+  font-family: var(--serif);
+  font-size: clamp(48px, 8vw, 88px); font-weight: 700;
+  line-height: .92; letter-spacing: -.04em; color: var(--cream); margin-bottom: 20px;
+}
+.screens-hero h2 em { font-style: italic; color: var(--gold); }
+.screens-hero-sub {
+  font-family: var(--body); font-size: 18px; color: var(--mid-2);
+  max-width: 480px; margin: 0 auto; font-style: italic;
+}
+
+.screen-section { padding: 100px 0; position: relative; }
+.screen-section:nth-child(even of .screen-section) {
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-elevated) 50%, var(--bg) 100%);
+}
+
+.screen-showcase {
+  display: flex; align-items: center; gap: 56px;
+}
+.screen-showcase.flip { flex-direction: row-reverse; }
+@media (max-width: 900px) {
+  .screen-showcase, .screen-showcase.flip { flex-direction: column; gap: 36px; }
+}
+
+.screen-frame {
+  flex: 1; min-width: 0;
+  background: #151210;
+  border: 1px solid rgba(196,167,71,.15);
+  border-radius: 16px; overflow: hidden;
+  box-shadow: 0 40px 100px rgba(0,0,0,.5), 0 0 60px rgba(196,167,71,.04);
+}
+.tilt-l { transform: perspective(1000px) rotateY(4deg) rotateX(1deg); }
+.tilt-r { transform: perspective(1000px) rotateY(-4deg) rotateX(1deg); }
+
+.frame-bar {
+  height: 34px;
+  background: linear-gradient(180deg, #1E1B16, #161310);
+  border-bottom: 1px solid rgba(196,167,71,.08);
+  display: flex; align-items: center; padding: 0 14px; gap: 7px;
+}
+.frame-dot { width: 9px; height: 9px; border-radius: 50%; }
+.frame-dot:nth-child(1) { background: rgba(196,80,80,.4); }
+.frame-dot:nth-child(2) { background: rgba(196,167,71,.35); }
+.frame-dot:nth-child(3) { background: rgba(45,74,63,.45); }
+.frame-url {
+  margin-left: auto; font-family: var(--mono);
+  font-size: 10px; color: var(--mid); opacity: .5;
+}
+.frame-screen svg { display: block; width: 100%; }
+
+.screen-info { flex: 0 0 340px; }
+@media (max-width: 900px) { .screen-info { flex: none; width: 100%; } }
+.screen-info h3 {
+  font-family: var(--serif); font-size: 28px; font-weight: 700;
+  color: var(--cream); line-height: 1.15; margin-bottom: 14px;
+}
+.screen-info h3 em { font-style: italic; color: var(--gold); }
+.screen-info p {
+  font-family: var(--sans); font-size: 14px; color: var(--mid-2);
+  line-height: 1.8; margin-bottom: 16px;
+}
+.feature-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.ftag {
+  font-family: var(--mono); font-size: 10px; font-weight: 500;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--gold);
+  padding: 6px 14px; border: 1px solid rgba(196,167,71,.2);
+  border-radius: 6px; background: rgba(196,167,71,.04);
+}
+
+/* Approved Meridian comparison layout, adapted to this case study. */
+#problem .sec-desc { margin-bottom: 32px; }
+#problem .case-comparison { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; align-items:stretch; position:relative; }
+#problem .compare-panel { min-width:0; padding:24px; border:1.5px solid var(--rule); border-radius:20px; background:var(--bg-elevated); display:grid; grid-template-rows:auto repeat(3,minmax(100px,1fr)); gap:14px; }
+#problem .compare-solution { background:var(--emerald); border-color:var(--gold-dim); }
+#problem .compare-title { font-family:var(--serif); font-size:24px; font-weight:700; letter-spacing:-.02em; line-height:1.2; color:var(--cream); margin-bottom:4px; }
+#problem .compare-card { display:flex; position:relative; align-items:center; gap:12px; min-width:0; padding:16px; transition:none; background:var(--bg-elevated);overflow:visible; }
+#problem .compare-card:hover { box-shadow:none; transform:none; }
+#problem .compare-icon { width:42px; height:42px; flex:0 0 42px; margin:0; }
+#problem .compare-copy { min-width:0; overflow-wrap:anywhere; }
+#problem .compare-copy .feature-name { font-size:19px; line-height:1.3; margin-bottom:4px; }
+#problem .compare-copy .feature-desc { font-size:12.5px; line-height:1.6; }
+#problem .compare-number { font-family:var(--mono); font-size:10px; font-weight:500; color:var(--gold-bright); margin-bottom:5px; }
+
+#problem .compare-note { margin-top:16px; font-size:12.5px; line-height:1.6; color:var(--mid-2); }
+@media(max-width:760px) {
+  #problem .case-comparison { grid-template-columns:minmax(0,1fr); gap:16px; }
+  #problem .compare-panel { padding:16px; grid-template-rows:auto; gap:12px; }
+  #problem .compare-card { padding:14px; }
+  #problem .compare-problem .compare-card::after { display:none; }
+}
+
+</style>
+<style>
+/* ═══ End of case study: next project + contact ═══ */
+.cs-end{background:var(--cs-bg);color:var(--cs-ink);padding:72px 48px;font-family:'Inter','DM Sans',sans-serif;border-top:1px solid rgba(255,255,255,.1);position:relative;z-index:5}
+.cs-end-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}
+.cs-next{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;border-radius:16px}
+.cs-k{font-size:14px;font-weight:600;color:var(--cs-accent)}
+.cs-n{font-family:'Bricolage Grotesque','Cormorant Garamond',Georgia,serif;font-size:clamp(34px,5vw,56px);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.cs-n span{display:inline-block;transition:transform .25s}
+.cs-next:hover .cs-n span{transform:translateX(8px)}
+.cs-l{font-size:16px;line-height:1.6;opacity:.82}
+.cs-say p{font-size:16px;line-height:1.6;margin:8px 0 18px;opacity:.9}
+.cs-btns{display:flex;flex-wrap:wrap;gap:10px}
+.cs-b{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border-radius:100px;font-size:14px;font-weight:600;color:inherit;text-decoration:none;border:1.5px solid rgba(255,255,255,.35)}
+.cs-b:hover{border-color:var(--cs-accent)}
+.cs-b1{background:var(--cs-ink);color:var(--cs-bg);border-color:var(--cs-ink)}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--cs-accent,#22D3EE);outline-offset:3px}
+@media(max-width:760px){.cs-end{padding:48px 20px}.cs-end-in{grid-template-columns:1fr;gap:36px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*:not(.scene *),*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Section menu: solid panel so it reads over any background, hidden when it would touch the content */
+.side-nav{right:8px;background:var(--cs-nav,#fff);border-radius:14px;padding:8px;box-shadow:0 4px 24px rgba(0,0,0,.14);gap:0}
+.side-nav .side-nav-item{padding:8px 10px;letter-spacing:.02em}
+@media(max-width:1439px){.side-nav{display:none}}
+/* Phones and tablets: the 2- and 4-column rows stack instead of running off the screen */
+@media(max-width:900px){[style*="repeat(4,1fr);gap:20px"],[style*="repeat(4,1fr);gap:18px"]{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}}
+@media(max-width:760px){[style*="grid-template-columns:1fr 1fr;gap:20px"],[style*="grid-template-columns:1fr 1fr;gap:18px"]{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:560px){[style*="repeat(4,1fr);gap:20px"],[style*="repeat(4,1fr);gap:18px"]{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:400px){
+html body #results [style*="repeat(4,1fr);gap:"],html body .section [style*="repeat(4,1fr);gap:2"],html body .section [style*="repeat(4,1fr);gap:18px"]{grid-template-columns:minmax(0,1fr)!important}
+.hero-section .hero-inner,.header .header-inner{grid-template-columns:minmax(0,1fr)}
+.header .hdr-visual,.hero-section .hero-visual{zoom:.84}
+.hero-section .hero-meta,.hdr-text .hdr-meta{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.phone-grid{grid-template-columns:minmax(0,1fr)!important;justify-items:center}
+}
+@media(max-width:760px){[style*="position:fixed;top:20px;left:24px"]{position:absolute!important}}
+/* Nocturne: lighter grey on dark areas, darker gold on light areas */
+.side-nav-item,.hero-meta-lbl,.frame-url,.outcome-stat-lbl{color:#A8A091}
+.flow-num{color:#75601B}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)!important}}
+
+.frame-url{opacity:1}
+.side-nav-item,.overview-detail-label,.wf-num-label,.problem-num,.mockup-label-num,.hero-mockup-num{opacity:1}
+
+.ftag,.sec-label,.swatch-label,#problem .compare-number,.overview-detail-label,.problem-num,.hero-meta-lbl,.mockup-label-num,.type-name,.outcome-stat-lbl,.hero-badge,.screens-hero-badge{font-size:12px}
+.side-nav-item{font-size:11px}
+:root{--cs-nav:#14110B}
+</style>
+<style>
+/* The scene: everything is sized from the card's own width, so it scales as one picture */
+.scene{position:absolute;inset:0;overflow:hidden}
+.scene img{display:block;width:100%;height:auto}
+.dev,.wid{position:absolute;will-change:transform}
+.dev{overflow:hidden;box-shadow:0 3cqw 7cqw rgba(0,0,0,.28)}
+.web{border-radius:1.7cqw}.ph{border-radius:3.6cqw;border:.7cqw solid #14161C;background:#14161C}
+.ph img{border-radius:2.9cqw}
+.cm-meridian .dev{box-shadow:0 1.2cqw 2.8cqw rgba(26,25,20,.11)}.cm-meridian .wid{box-shadow:0 .9cqw 2.2cqw rgba(26,25,20,.13)}
+.wid{border-radius:2cqw;overflow:hidden;box-shadow:0 2cqw 5cqw rgba(0,0,0,.28)}
+.reel{position:relative}
+.reel img+img{position:absolute;inset:0;opacity:0}
+/* positions */
+.m-web{left:5cqw;top:9cqw;width:84cqw}.m-ph{right:4cqw;bottom:3cqw;width:19cqw}.m-w1{left:2.5cqw;bottom:4cqw;width:34cqw;border-radius:1.4cqw}.m-w2{right:3cqw;top:3cqw;width:28cqw;border-radius:1.6cqw}
+.s-web{left:12cqw;top:8cqw;width:84cqw}.s-ph{left:3.5cqw;bottom:3cqw;width:20cqw}.s-w1{right:3cqw;bottom:5cqw;width:42cqw;border-radius:2cqw}.s-w2{right:2.5cqw;top:3cqw;width:22cqw;border-radius:1.4cqw}
+.f-1{left:8cqw;top:15cqw;width:25cqw}.f-2{left:36cqw;top:7cqw;width:28cqw;z-index:2}.f-3{right:8cqw;top:15cqw;width:25cqw}.f-w1{left:3cqw;top:5cqw;width:36cqw;z-index:3;border-radius:2cqw}.f-w2{right:2.5cqw;bottom:4cqw;width:34cqw;z-index:3;border-radius:2.75cqw}
+.n-web{left:8cqw;top:7cqw;width:84cqw;box-shadow:0 0 0 .2cqw rgba(196,167,71,.35),0 3cqw 8cqw rgba(0,0,0,.6)}.n-w1{right:3cqw;bottom:3cqw;width:20cqw;border-radius:1.2cqw}.n-w2{left:3cqw;bottom:5cqw;width:16cqw;border-radius:1cqw}
+.n-w1,.n-w2{box-shadow:0 0 0 .2cqw rgba(196,167,71,.5),0 2cqw 5cqw rgba(0,0,0,.6)}
+/* motion: only transform and opacity, very small moves */
+@keyframes drift{from{transform:translateY(.7cqw)}to{transform:translateY(-1.1cqw)}}
+@keyframes drift-l{from{transform:translate(-.5cqw,1.1cqw)}to{transform:translate(.5cqw,-1.4cqw)}}
+/* each new screen fades in over the last one, so the picture never washes out */
+@keyframes r2b{0%,46%{opacity:0}50%,96%{opacity:1}100%{opacity:0}}
+@keyframes r3b{0%,30%{opacity:0}33.3%,66.7%{opacity:1}66.8%,100%{opacity:0}}
+@keyframes r3c{0%,63.4%{opacity:0}66.7%,96.7%{opacity:1}100%{opacity:0}}
+@keyframes r4b{0%,22.5%{opacity:0}25%,50%{opacity:1}50.1%,100%{opacity:0}}
+@keyframes r4c{0%,47.5%{opacity:0}50%,75%{opacity:1}75.1%,100%{opacity:0}}
+@keyframes r4d{0%,72.5%{opacity:0}75%,97.5%{opacity:1}100%{opacity:0}}
+/* plays for everyone (the user's choice); the Pause button stops it */
+@media all{
+ .web{animation:drift 7s ease-in-out infinite alternate}
+ .ph{animation:drift 5.6s ease-in-out -2s infinite alternate}
+ .f-2{animation-duration:6.4s;animation-delay:-4s}.f-3{animation-duration:6.8s;animation-delay:-5s}
+ .wid{animation:drift-l 4.8s ease-in-out -1s infinite alternate}
+ .wid+.wid{animation-duration:5.8s;animation-delay:-3.4s}
+ .r2 img:nth-child(2){animation:r2b 11s linear infinite}
+ .r3 img:nth-child(2){animation:r3b 15s linear infinite}.r3 img:nth-child(3){animation:r3c 15s linear infinite}
+ .r4 img:nth-child(2){animation:r4b 20s linear infinite}.r4 img:nth-child(3){animation:r4c 20s linear infinite}.r4 img:nth-child(4){animation:r4d 20s linear infinite}
+}
+.scene:not(.run) *,.still .scene *,.still .hero-availability-dot{animation-play-state:paused!important}
+.scene,.scene span{display:block}
+/* ═══ Case studies in the homepage style. Every class starts with k- so the original screens keep their own styles ═══ */
+:root{--ktext:#2C2C2C;--kmid:#5A5A5A;--klight:#6E6E6E;--kcream:#FEFCF9;--kwarm:#FDF8F3;--kline:rgba(44,44,44,.16);--kease:cubic-bezier(.23,1,.32,1)}
+.k-meridian{--a:#0E7490;--deep:#0E3640;--lite:#8FE0EE;--tint:#E4F2F4;--cs-accent:#0E7490}
+.k-stride{--a:#0369A1;--deep:#0C2238;--lite:#8AD4FB;--tint:#E5F2FB;--cs-accent:#0369A1}
+.k-fiber{--a:#136B33;--deep:#0B3B1F;--lite:#97E8B2;--tint:#E6F4EA;--cs-accent:#136B33}
+.k-nocturne{--a:#85642F;--deep:#1C150D;--lite:#DCC06A;--tint:#F3EADB;--cs-accent:#85642F}
+html{scroll-padding-top:84px}
+body.k{font-family:'Outfit',sans-serif;font-size:17px;line-height:1.6;color:var(--ktext);background:var(--kcream);overflow-x:hidden;min-height:0}
+body.k::before{display:none}
+.k ::selection{background:#C2D4C6;color:#2C2C2C}
+.k .k-wrap{max-width:1440px;margin:0 auto;padding:0 48px;position:relative}
+.k .k-hand{font-family:'Caveat',cursive;font-size:32px;line-height:1.2;font-weight:500;color:var(--a)}
+.k .sk{position:absolute;pointer-events:none}
+.js-ready .k-r{opacity:0;transform:translateY(22px);transition:opacity .7s var(--kease),transform .7s var(--kease)}.js-ready .k-r.visible{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js-ready .k-r{opacity:1;transform:none}}
+
+/* Menu: same as the homepage */
+.kn{position:fixed;top:0;left:0;right:0;z-index:90;padding:18px 48px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(254,252,249,.92);backdrop-filter:blur(20px);border-bottom:1px solid rgba(44,44,44,.05);transition:padding .3s}
+.kn.scrolled{padding-top:12px;padding-bottom:12px}
+@media(min-width:1441px){.kn{padding-left:calc(50vw - 672px);padding-right:calc(50vw - 672px)}}
+.kn a{text-decoration:none}.kn-brand{display:flex;align-items:center;gap:10px}
+.kn-mark{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#C2D4C6,#B5D4E8);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#2C2C2C}
+.kn-name{font-size:17px;font-weight:600;color:var(--ktext);letter-spacing:-.02em}
+.kn-links{display:flex;gap:34px;align-items:center}.kn-links>a,.kn-toc summary{font-size:15px;font-weight:500;color:var(--kmid);cursor:pointer;padding:8px 0}.kn-links>a:hover,.kn-toc summary:hover{color:var(--a)}
+.kn-toc{position:relative}.kn-toc summary{list-style:none;display:flex;align-items:center;gap:8px;white-space:nowrap}.kn-toc summary::-webkit-details-marker{display:none}
+.kn-toc summary::after{content:'';width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}.kn-toc[open] summary::after{transform:rotate(225deg) translate(-3px,-2px)}
+.kn-toc div{position:absolute;right:-20px;top:calc(100% + 10px);width:250px;padding:10px;border-radius:20px;background:#fff;box-shadow:0 18px 50px rgba(40,40,40,.18),0 0 0 1px rgba(44,44,44,.06)}
+.kn-toc div a{display:block;padding:10px 14px;border-radius:12px;font-size:16px;font-weight:500;color:var(--ktext)}.kn-toc div a:hover{background:var(--tint);color:var(--a)}
+.kn-cta{padding:11px 22px;background:var(--ktext);color:#fff;font-size:14px;font-weight:600;border-radius:100px;white-space:nowrap}.kn-cta:hover{background:#111}
+
+/* Buttons */
+.k .k-bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:14px 28px;border-radius:100px;border:1.5px solid rgba(44,44,44,.35);color:var(--ktext);font-size:16px;font-weight:600;line-height:1.3;text-decoration:none;transition:border-color .25s,background .25s}
+.k .k-bt:hover{border-color:var(--ktext)}.k-bt svg,.k-go svg{transition:transform .3s var(--kease)}.k-bt:hover svg{transform:translateX(4px)}
+.k .k-dark{background:var(--ktext);border-color:var(--ktext);color:#fff}.k .k-dark:hover{background:#111}
+.k-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.k-btns.k-center{justify-content:center}
+.k-deep .k-bt{border-color:rgba(255,255,255,.45);color:#fff}.k-deep .k-bt:hover{border-color:#fff}
+
+/* Hero */
+.k-hero{padding:112px 0 96px;background:linear-gradient(165deg,var(--tint) 0%,rgba(245,208,181,.16) 36%,rgba(254,252,249,0) 66%)}
+.k-top{position:relative}
+.k h1{font-family:'Outfit',sans-serif;font-weight:800;font-size:min(7.4vw,13vh,116px);line-height:.98;letter-spacing:-.05em;margin:8px 0 0 -.04em;max-width:10.6em;text-wrap:balance;color:var(--ktext)}
+.k h1 em,.k h2 em,.k h3 em{font-style:normal;color:var(--a)}
+.k-nocturne h1 em{display:block}
+.k .k-sk1{width:104px;right:1%;top:0}.k .k-sk2{width:88px;right:12%;top:52%}.k .k-sk3{width:70px;right:1%;top:80%}
+.k-low{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;margin-top:52px;align-items:start}
+.k-lead{font-size:clamp(20px,1.6vw,24px);line-height:1.46;font-weight:500;letter-spacing:-.012em;max-width:24em}
+.k-pl{list-style:none;display:flex;flex-wrap:wrap;gap:10px}.k-pl li{font-size:15px;font-weight:500;line-height:1.4;padding:10px 18px;border-radius:100px;border:1.5px solid var(--kline);background:#fff}
+.k-say .k-pl{margin-top:26px}
+.k-cover{border-radius:26px;overflow:hidden;isolation:isolate}
+.k .case-mockup{position:relative;display:block;width:100%;aspect-ratio:4/3;container-type:inline-size;overflow:hidden}
+.k .cm-meridian{background:linear-gradient(135deg,#DCE6DD,#C2D4C6)}.k .cm-stride{background:linear-gradient(135deg,#0C1929,#152c4a)}.k .cm-fiber{background:linear-gradient(135deg,#052E16,#0C6B32)}.k .cm-nocturne{background:linear-gradient(135deg,#0E0B07,#1A1512)}
+.k-vid{position:relative;background:#021015}.k-promo{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#021015}
+.k-sound{position:absolute;right:14px;bottom:14px;display:inline-flex;align-items:center;min-height:44px;padding:0 18px 0 14px;border-radius:100px;border:1.5px solid rgba(143,224,238,.55);background:rgba(2,16,21,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font:600 15px 'Outfit',sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
+.k-sound span{display:inline-flex;align-items:center;gap:8px}.k-sound .s-on,.k-sound.on .s-off{display:none}.k-sound.on .s-on{display:inline-flex}
+.k-sound:hover{background:rgba(2,16,21,.85);border-color:#8FE0EE}.k-sound:focus-visible{outline:3px solid #8FE0EE;outline-offset:3px}
+@media (max-width:620px){.k-sound{right:10px;bottom:10px;min-height:40px;padding:0 14px 0 11px;font-size:14px}}
+.k-vid{cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.k-hold{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 18px 0 15px;border-radius:100px;border:1.5px solid rgba(143,224,238,.35);background:rgba(2,16,21,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font:600 15px 'Outfit',sans-serif;pointer-events:none;opacity:0;transition:opacity .3s}
+.k-hold i{width:11px;height:13px;border:solid #8FE0EE;border-width:0 4px}
+.k-vid.hint .k-hold,.k-vid.held .k-hold{opacity:1}@media (hover:hover){.k-vid:hover .k-hold{opacity:1}}
+@media (max-width:620px){.k-hold{left:10px;bottom:10px;height:40px;padding:0 14px 0 12px;font-size:14px}}
+.k-cap{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;margin-top:18px}.k .k-cap .k-hand{font-size:26px}
+.k-motion{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 18px;border-radius:100px;border:1.5px solid rgba(44,44,44,.2);background:transparent;color:var(--kmid);font:500 15px 'Outfit',sans-serif;cursor:pointer}.k-motion:hover{border-color:var(--ktext)}
+.k-motion .i-pause,.k-motion .i-play{font-size:10px}.k-motion .i-play,.still .k-motion .i-pause{display:none}.still .k-motion .i-play{display:inline}.still .k-motion{background:var(--ktext);border-color:var(--ktext);color:#fff}
+.k-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 40px;margin-top:80px;padding-top:36px;border-top:1.5px solid var(--kline)}
+.k-facts dt{font-size:15px;color:var(--klight)}.k-facts dd{font-size:20px;font-weight:600;line-height:1.35;letter-spacing:-.015em;margin-top:4px}.k-facts .k-wide{grid-column:span 2}.k-facts .k-wide dd{max-width:26em}
+
+/* Sections */
+.k .k-sec{padding:120px 0;background:var(--kcream)!important;position:relative}
+.k .k-warm{background:#FBF4EC!important}.k .k-tint{background:var(--tint)!important}
+.k .k-deep{background:var(--deep)!important;color:#F6F2EA;overflow:hidden}
+.k h2{font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(40px,5.9vw,88px);line-height:1;letter-spacing:-.045em;text-wrap:balance;max-width:12em;margin:4px 0 0}
+.k .k-sub{font-size:clamp(18px,1.5vw,22px);line-height:1.5;max-width:34em;margin-top:24px;color:var(--kmid);text-wrap:pretty}
+.k h3{font-family:'Outfit',sans-serif;font-weight:700;letter-spacing:-.025em;line-height:1.2;color:inherit}
+.k-head{margin-bottom:64px}
+.k .k-deep .k-hand,.k .k-deep em{color:var(--lite)}.k .k-deep .k-sub,.k .k-deep p{color:#E4E1DA}
+.k-note{margin-top:28px;font-size:17px;color:var(--kmid)}
+.k-foot{font-size:19px;line-height:1.6;max-width:46em;margin-top:64px;color:var(--kmid)}.k-foot strong{color:var(--ktext);font-weight:600}.k-deep .k-foot strong{color:#fff}
+.k-rules{margin-top:56px;padding-top:30px;border-top:1.5px solid var(--kline)}.k .k-rules h3{font-family:'Caveat',cursive;font-size:28px;font-weight:500;letter-spacing:0;color:var(--a);margin-bottom:14px}
+.k-deep .k-rules{border-color:rgba(255,255,255,.2)}.k .k-deep .k-rules h3{color:var(--lite)}.k-deep .k-pl li{background:transparent;border-color:rgba(255,255,255,.32);color:#F6F2EA}
+.k-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px}.k-two h3{font-size:28px;margin-bottom:14px}.k-two p{font-size:18px;line-height:1.65;color:var(--kmid)}.k-two p+p{margin-top:16px}.k-two strong{color:var(--ktext);font-weight:600}
+.k-brief .k-two{margin-top:48px}.k-brief .k-two p{font-size:clamp(21px,1.9vw,28px);line-height:1.4;letter-spacing:-.015em;color:var(--ktext)}.k .k-brief h3{font-family:'Caveat',cursive;font-weight:500;font-size:30px;letter-spacing:0;color:var(--a)}
+.k .k-brief{padding-top:0;background:var(--kcream)!important}
+.k-big p:first-of-type{font-size:clamp(21px,1.8vw,26px);line-height:1.42;font-weight:500;letter-spacing:-.015em;color:var(--ktext)}
+.k-list{list-style:none}.k-list li{font-size:18px;line-height:1.5;padding:13px 0;border-top:1.5px solid var(--kline)}
+
+/* Problem and answer, side by side */
+.k-pairs-h{display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr);font-size:20px;font-weight:600;margin-bottom:18px}.k-pairs-h span:last-child{grid-column:3;padding-left:36px;color:var(--a)}
+.k-pair{display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr);align-items:stretch;border-top:1.5px solid var(--kline);padding:20px 0}
+.k-prob{padding:22px 0;align-self:center}.k-fix{background:#fff;border-radius:24px;padding:32px 36px;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.k-sec:not(.k-warm) .k-fix{background:var(--tint)}
+.k-pair small{font-size:15px;color:var(--klight);line-height:1.3;margin-bottom:6px;display:block}.k-fix small{color:var(--a)}
+.k-pair b{display:block;font-size:clamp(64px,7vw,108px);font-weight:800;letter-spacing:-.055em;line-height:.95}
+.k .k-pair h3{font-size:clamp(23px,2.2vw,32px)}.k .k-pair b+h3{font-size:24px;font-weight:600;margin-top:6px}
+.k-pair p{font-size:18px;color:var(--kmid);margin-top:8px;line-height:1.5}
+.k-mid{display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;color:var(--a);text-align:center}.k-mid svg{width:30px;height:30px}.k-mid span{font-size:15px;font-weight:600;line-height:1.25}
+.k-ba .k-pair small{font-size:34px;margin-bottom:8px}
+@media(min-width:861px){.k-ba .k-pair,.k-ba .k-pairs-h{grid-template-columns:minmax(0,1fr) 170px minmax(0,1fr)}}
+
+/* Process */
+.k-steps,.k-day,.k-flow,.k-notes{list-style:none}
+.k-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 40px}
+.k-steps>li,.k-flow>li{border-top:1.5px solid rgba(255,255,255,.26);padding-top:22px}
+.k-n{display:block;font-size:72px;font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--lite)}
+.k-steps>li:nth-child(3n+2) .k-n,.k-flow>li:nth-child(3n+2) .k-n{color:#F5D0B5}.k-steps>li:nth-child(3n) .k-n,.k-flow>li:nth-child(3n) .k-n{color:#D4C2E8}
+.k-steps small{display:block;font-size:15px;color:#D8D5CD;margin-top:16px}.k .k-steps h3{font-size:28px;margin:2px 0 14px}
+.k-steps ul,.k-day ul{list-style:none}.k-steps ul li{font-size:17px;line-height:1.5;color:#E4E1DA;padding-left:20px;position:relative}.k-steps ul li+li{margin-top:10px}
+.k-steps ul li::before,.k-day ul li::before{content:'';position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--lite)}
+.k-flow>li{display:grid;grid-template-columns:120px minmax(0,4fr) minmax(0,6fr);gap:24px;align-items:baseline;padding:26px 0}.k .k-flow h3{font-size:clamp(26px,2.6vw,38px)}.k-flow p{font-size:19px;line-height:1.55}
+
+/* Journey */
+.k-day{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.k-day>li{background:var(--tint);border-radius:24px;padding:28px 24px 30px}
+.k-emo{display:block;font-size:46px;line-height:1}.k-day small{display:block;font-size:15px;font-weight:500;color:var(--a);margin-top:18px}.k .k-day h3{font-size:24px;margin:2px 0 16px}
+.k-day ul li{font-size:16px;line-height:1.5;padding-left:18px;position:relative;color:#4A4A4A}.k-day ul li+li{margin-top:10px}.k-day ul li::before{background:var(--a);width:6px;height:6px}
+
+/* Original drawings and screens keep their own fonts and colours */
+.k .k-raw{font-family:'Inter',sans-serif;font-size:14px;line-height:normal;letter-spacing:normal}
+.k-meridian .k-raw{color:#1A1914}.k-stride .k-raw{color:#0C1929}.k-fiber .k-raw{color:#1C1914}.k-nocturne .k-raw{font-family:var(--sans);font-size:16px;line-height:1.7;color:var(--cream)}
+.k .k-raw h3,.k .k-raw h4{font-family:inherit;letter-spacing:normal}
+.k-curve{margin-bottom:28px}.k-curve svg{display:block;width:100%;height:auto}
+.k-subh{margin:88px 0 32px}.k-head+.k-subh{margin-top:0}.k .k-subh h3{font-size:clamp(28px,3vw,44px);font-weight:800;letter-spacing:-.035em;line-height:1.08}.k-subh p{font-size:18px;line-height:1.6;color:var(--kmid);max-width:44em;margin-top:14px}.k-subh small{font-size:16px;color:var(--a);display:block;margin-bottom:6px}.k-deep .k-subh small{color:var(--lite)}
+.k-pal{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}.k-nocturne .k-pal{grid-template-columns:repeat(5,minmax(0,1fr))}
+.k-pal span{display:block;height:170px;border-radius:24px;box-shadow:inset 0 0 0 1.5px rgba(44,44,44,.1);margin-bottom:16px}.k-pal b{display:block;font-size:20px;font-weight:700;letter-spacing:-.02em;margin-bottom:4px}.k-pal small{display:block;font-size:15px;line-height:1.45;color:var(--kmid)}
+.k-chips{list-style:none;display:flex;flex-wrap:wrap;gap:12px}.k-chips li{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:500;padding:10px 20px 10px 12px;border-radius:100px;border:1.5px solid rgba(255,255,255,.28)}.k-chips i{width:26px;height:26px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(255,255,255,.3)}
+
+/* Wireframes */
+.k figcaption{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-bottom:18px;line-height:1.25}
+.k-wf{display:grid;grid-template-columns:minmax(0,1fr);gap:56px 32px}.k-wf2{grid-template-columns:repeat(2,minmax(0,1fr))}.k-wf3{grid-template-columns:repeat(3,minmax(0,1fr))}.k-wf4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.k-notes{counter-reset:n}.k-notes li{counter-increment:n;position:relative;padding:3px 0 3px 46px;font-size:17px;line-height:1.5;color:var(--kmid)}.k-notes li+li{margin-top:12px}
+.k-notes li::before{content:counter(n);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--a);color:#fff;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.k-deep .k-notes li{color:#E4E1DA}.k-deep .k-notes li::before{background:var(--lite);color:#1B1B1B}
+figure .k-notes{margin-top:26px}
+.k-wire .k-phone-grid+.k-notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px 32px}.k-phone-grid+.k-notes li+li{margin-top:0}
+
+/* Final screens */
+.k-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:28px 32px;padding:30px 0;border-top:1.5px solid var(--kline);border-bottom:1.5px solid var(--kline)}
+.k-stats div{display:flex;flex-direction:column-reverse;justify-content:flex-end}.k-stats dd{font-size:clamp(56px,6vw,92px);font-weight:800;letter-spacing:-.055em;line-height:1;color:var(--a)}.k-stats dt{font-size:18px;font-weight:600;line-height:1.35;margin-top:8px}.k-stats small{display:block;font-size:15px;font-weight:400;color:var(--kmid)}
+.k-deep .k-stats{border-color:rgba(255,255,255,.22);margin-bottom:72px}.k-deep .k-stats dd{color:var(--lite);font-size:clamp(44px,4.4vw,66px)}.k-deep .k-stats dt{font-weight:500;font-size:17px}
+.k-duo+.k-duo{margin-top:110px}.k-duo .k-subh{margin-top:0}.k-duo .k-two{margin-top:44px}.k-duo h4{font-size:20px;font-weight:700;margin-bottom:18px}
+.k-tint .k-two{margin-top:64px}.k-measure{padding-top:16px;border-top:1.5px solid var(--kline)}
+.k-cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}.k-cards article{grid-column:span 2;background:#fff;border-radius:26px;padding:34px 32px 36px}.k-c2 article{grid-column:span 3}.k-c5 article:nth-child(-n+2){grid-column:span 3}
+.k-ico{display:flex;font-size:42px;line-height:1;color:var(--a);margin-bottom:22px}.k-ico svg{width:40px;height:40px}.k .k-cards h3{font-size:26px;margin-bottom:10px}.k-cards p{font-size:17px;line-height:1.55;color:var(--kmid)}
+.k-deep .k-cards{margin-top:56px}.k-deep .k-cards article{background:rgba(255,255,255,.08)}.k-deep .k-ico{color:var(--lite)}.k-deep .k-ico svg [stroke]:not([stroke=none]),.k-deep .k-ico svg[stroke]{stroke:var(--lite)}
+
+/* Edge cases, reflections */
+.k-edge{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+@media(min-width:1280px){.k-edge{zoom:1.2;gap:16px}}
+.k-refl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.k-refl article{background:var(--tint);border-radius:28px;padding:40px 42px 44px}.k-refl article:nth-child(4n+2),.k-refl article:nth-child(4n+3){background:#FBF0E4}
+.k-refl small{font-size:16px;font-weight:500;color:var(--a)}.k .k-refl h3{font-size:clamp(26px,2.5vw,36px);font-weight:800;letter-spacing:-.035em;line-height:1.1;margin:8px 0 18px}.k-refl p{font-size:17.5px;line-height:1.62;color:#4A4A4A}.k-refl p+p{margin-top:14px}.k-refl strong{color:var(--ktext);font-weight:600}
+
+/* Next project + contact: same ending as the homepage */
+.k-next{background:#FBF4EC;padding:110px 0}.k-next .k-wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:center}
+.k .k-next h2{font-size:clamp(48px,7vw,104px)}.k-next h2 a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:22px}.k-next h2 a::after{content:'';position:absolute;inset:0;z-index:2}
+.k-go{display:inline-flex;width:60px;height:60px;border-radius:50%;border:1.5px solid rgba(44,44,44,.35);align-items:center;justify-content:center;flex:none;transition:background .25s,color .25s}.k-go svg{width:24px;height:24px}.k-next:hover .k-go{background:var(--ktext);color:#fff}
+.k-all{margin-top:26px;position:relative;z-index:3;width:max-content}.k-all a{color:var(--ktext);font-weight:600;text-underline-offset:5px;padding:8px 0;display:inline-block}
+.k-ct{background:#C2D4C6;padding:120px 0 0;overflow:hidden}.k .k-ct .k-hand{color:#2F4B38}.k .k-ct h2{font-size:clamp(44px,8.2vw,124px);line-height:.97;margin:6px 0 26px;max-width:9.5em}
+.k-ct-in{font-size:clamp(19px,1.6vw,23px)}.k .k-sk5{width:150px;right:70px;top:10px}
+.k-ct-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;margin-top:56px;padding-top:32px;border-top:1.5px solid rgba(44,44,44,.3)}
+.k-mail{display:inline-flex;align-items:center;gap:14px}.k-mail a{font-size:clamp(20px,2.5vw,36px);font-weight:700;letter-spacing:-.03em;color:var(--ktext);text-decoration:none}.k-mail a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.k-mail button{width:46px;height:46px;border-radius:50%;border:0;background:var(--ktext);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.k-ct-links{display:flex;flex-wrap:wrap;gap:12px}
+.k-toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);background:#2C2C2C;color:#fff;font-size:16px;font-weight:500;padding:13px 24px;border-radius:100px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:100}.k-toast.show{opacity:1;transform:translate(-50%,0)}
+.k-ft{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:88px;padding:24px 0 28px;font-size:15px}.k .k-ft .k-hand{font-size:24px}
+
+/* Per project: how the original screens sit in the wider page */
+.k-app .app-frame{margin:0;max-width:none}
+.k .k-raw{min-width:0}.k-fit{overflow:visible}
+.k-stride .k-fit.on .browser{zoom:1!important;width:780px!important;margin:0}
+.k-fiber .k-fit .screens-grid{margin-bottom:0}.k-fiber .k-fit .logo-final-wrap{margin-top:0}
+.k-nocturne .k-type .k-in{display:grid;gap:26px}
+.k-nocturne .k-edge>*{background:#17110A;border-radius:18px}
+.k-nocturne .screen-frame,.k-nocturne .mockup-float{width:100%;max-width:none;transform:none!important;box-shadow:0 24px 60px rgba(0,0,0,.45);border-radius:20px}
+.k-nocturne .mockup-grid{padding:0;gap:24px}.k-nocturne .mockup-card{transform:none!important}
+.k-phone-grid:not(.on) .phone-grid{grid-template-columns:repeat(2,229px)!important;gap:28px}.k-phone-grid:not(.on) .phone{width:229px;max-width:none;border-radius:28px;padding:10px}.k-phone-grid:not(.on) .phone-body{padding:12px}.k-phone-grid:not(.on) .phone-label{font-size:16px}
+.k-screens:not(.on) .sn{font-size:15px}.k-trio{margin-top:110px}
+.k-shot{display:grid;gap:32px}.k-shot .k-subh{margin:0}.k-shot+.k-shot{margin-top:72px}.k-shot .k-pl{margin-top:24px}
+@media(min-width:1181px){.k-shot{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px;align-items:center}.k-shot:nth-of-type(even){grid-template-columns:minmax(0,8fr) minmax(0,4fr)}.k-shot:nth-of-type(even) .k-subh{order:2}.k-shot+.k-shot{margin-top:96px}
+ .k-nocturne .k-type .k-in{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+@media(max-width:1180px){
+ .k-day{grid-template-columns:repeat(2,minmax(0,1fr))}.k-day>li:last-child{grid-column:1/-1}
+ .k-pal{grid-template-columns:repeat(3,minmax(0,1fr))}.k-edge{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .k-wf3{grid-template-columns:minmax(0,1fr);max-width:760px}.k-wf4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .k-low,.k-next .k-wrap{grid-template-columns:minmax(0,1fr);gap:44px}.k-show{max-width:820px}
+ .k-pair,.k-pairs-h{grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr)}.k-fix{padding:28px}
+}
+@media(max-width:860px){
+ .kn,.kn.scrolled{padding:12px 24px}.kn-x{display:none}.kn-links{gap:22px}
+ .k .k-wrap{padding:0 24px}.k .k-hand{font-size:28px}.k .k-sk1,.k .k-sk2,.k .k-sk3{display:none}
+ .k-hero{padding:100px 0 64px}.k h1{font-size:clamp(42px,12vw,92px);line-height:1}.k-low{margin-top:26px;gap:36px}.k-cover{border-radius:20px}
+ .k-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 24px;margin-top:48px}.k-facts dd{font-size:18px}
+ .k .k-sec,.k-next{padding:76px 0}.k .k-brief{padding-top:0}.k-ct{padding-top:76px}.k-head{margin-bottom:40px}
+ .k-two{grid-template-columns:minmax(0,1fr);gap:40px}.k-steps,.k-refl{grid-template-columns:minmax(0,1fr)}.k-steps{gap:40px}
+ .k-pairs-h{display:none}.k-pair{grid-template-columns:minmax(0,1fr);padding:14px 0 26px}.k-prob{padding:18px 0}.k-mid{flex-direction:row;justify-content:flex-start;padding-bottom:16px}.k-mid svg{transform:rotate(90deg);width:26px;height:26px}
+ .k-cards article,.k-c5 article:nth-child(n){grid-column:1/-1;padding:28px 26px 30px}
+ .k-flow>li{grid-template-columns:minmax(0,1fr);gap:10px}.k-n{font-size:60px}
+ .k-wf2{grid-template-columns:minmax(0,1fr)}.k-subh{margin:64px 0 26px}.k-pal span{height:120px}.k-refl article{padding:30px 26px 32px}
+ .k-foot{font-size:17.5px;margin-top:44px}.k-duo+.k-duo{margin-top:76px}
+ .k .k-sk5{width:84px;right:24px;top:-12px}.k-ct-row{margin-top:40px}.k-ft{margin-top:56px}
+}
+@media(max-width:600px){
+ .k-curve{display:none}
+ .kn-name{display:none}.kn-toc div{right:auto;left:50%;transform:translateX(-50%)}.kn-cta{padding:10px 16px}
+ .k-day,.k-edge,.k-wf4{grid-template-columns:minmax(0,1fr)}.k-pal,.k-nocturne .k-pal{grid-template-columns:repeat(2,minmax(0,1fr))}.k-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .k .k-day h3{font-size:22px}.k-btns .k-bt,.k-ct-links .k-bt{flex:1 1 auto;padding:14px 20px}.k-ct-links{width:100%}
+ .k-mail{gap:10px}.k-mail a{font-size:min(5.4vw,22px)}.k-ft{flex-direction:column;align-items:flex-start;gap:6px}.k-go{width:48px;height:48px}
+}
+@media(max-width:380px){.kn,.kn.scrolled{padding:12px 16px;gap:8px}.kn-links{gap:14px}.kn-links>a,.kn-toc summary{font-size:14px}.kn-cta{padding:9px 12px;font-size:13px}}
+
+/* Side tracker: a soft floating panel that shows where you are */
+.k-rail{position:fixed;right:9px;top:50%;transform:translateY(-50%);z-index:80;padding:10px 0;border-radius:24px;background:rgba(255,255,255,.95);box-shadow:0 10px 34px rgba(50,50,45,.12),0 0 0 1px rgba(44,44,44,.05);transition:opacity .35s,visibility .35s}
+.k-rail.off{opacity:0;visibility:hidden}
+.k-rail ol{list-style:none;position:relative}
+.k-rail ol::before,.k-rail ol::after{content:'';position:absolute;right:14px;top:17px;bottom:17px;width:2px;border-radius:2px;background:#E4E1DB}
+.k-rail ol::after{background:var(--a);transform:scaleY(var(--p,0));transform-origin:top;transition:transform .2s linear}
+.k-rail a{display:flex;align-items:center;justify-content:flex-end;height:34px;padding:0 10px;text-decoration:none;color:#5F5F5F;font-size:15px;font-weight:500;line-height:1;white-space:nowrap;border-radius:17px}
+.k-rail span{max-width:0;opacity:0;overflow:hidden;padding:4px 0;transition:max-width .35s var(--kease),opacity .25s,margin .35s var(--kease),color .2s}
+.k-rail i{position:relative;z-index:1;flex:none;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px #CFCBC3;transition:background .25s,box-shadow .25s}
+.k-rail .past i{background:var(--a);box-shadow:none}.k-rail .now i{background:var(--a);box-shadow:0 0 0 4px var(--tint)}
+.k-rail .now{color:var(--a);font-weight:700}.k-rail a:hover{color:var(--ktext)}
+.k-rail:hover span,.k-rail:focus-within span{max-width:170px;opacity:1;margin:0 14px 0 8px}
+@media(min-width:1760px){.k-rail{right:20px}.k-rail span{max-width:170px;opacity:1;margin:0 14px 0 8px}.kn-toc{display:none}}
+.kn-line{display:none}
+@media(max-width:860px){.k-rail{display:none}.kn-line{display:block;position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--a);transform:scaleX(var(--read,0));transform-origin:left;border-radius:0 3px 3px 0}}
+@media(max-height:520px){.k-rail{display:none}}
+@media print{.k-rail,.kn-line{display:none}}
+
+/* ── Meridian: the prototype at a glance + on every screen (Dec 2026) ── */
+.mg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 44px}
+.mg-card,.mr-devs figure,.mr-one{margin:0}
+.mg-shot{position:relative;display:block;border-radius:16px;overflow:hidden;background:#0A262E;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 18px 32px -20px rgba(0,0,0,.42);transition:transform .5s var(--kease),box-shadow .5s var(--kease)}
+.mg-shot img,.mr-scr img{display:block;width:100%;height:auto}
+.mg-bar{display:flex;gap:6px;align-items:center;height:22px;padding:0 12px;background:#07202A}
+.mg-bar i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.24)}
+.mg-open{position:absolute;right:16px;bottom:16px;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:100px;background:var(--deep);color:#fff;font-size:15px;font-weight:600;box-shadow:0 4px 12px -6px rgba(0,0,0,.35);opacity:0;transform:translateY(8px);transition:opacity .35s,transform .45s var(--kease)}
+.mg-shot:hover{transform:translateY(-6px);box-shadow:0 0 0 2px var(--lite),0 24px 40px -22px rgba(0,0,0,.5)}
+.mg-shot:hover .mg-open,.mg-shot:focus-visible .mg-open{opacity:1;transform:none}
+.mg-shot:focus-visible{outline:3px solid var(--lite);outline-offset:4px}
+.mg-card figcaption{margin-top:24px}
+.mg-card small{display:block;font-size:15px;font-weight:600;letter-spacing:.02em;color:var(--lite)}
+.k .mg-card h4{font-size:clamp(22px,1.9vw,28px);font-weight:700;letter-spacing:-.02em;line-height:1.2;margin:6px 0 14px;color:#fff}
+.mg-card ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.k .mg-card li{position:relative;padding-left:22px;font-size:17px;line-height:1.5;color:#E4E1DA}
+.mg-card li::before{content:'';position:absolute;left:2px;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--lite)}
+.mr-devs{display:grid;grid-template-columns:minmax(0,2.5fr) minmax(0,1fr) minmax(0,.56fr);gap:36px;align-items:end}
+.mr-scr{border-radius:16px;overflow:hidden;background:#0A262E;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 18px 32px -20px rgba(0,0,0,.42)}
+.mr-tab .mr-scr{border:9px solid #061A20;border-radius:24px}
+.mr-ph .mr-scr,.mr-one .mr-scr{border:7px solid #061A20;border-radius:30px}
+.mr-devs figcaption,.mr-one figcaption{margin-top:16px;font-size:15.5px;line-height:1.45;color:#E4E1DA}
+.mr-devs figcaption b,.mr-one figcaption b{display:block;font-size:17px;font-weight:700;color:#fff;margin-bottom:2px}
+.mr-row{display:grid;grid-template-columns:repeat(3,minmax(0,250px));justify-content:center;gap:64px;margin-top:80px}
+.mr-hint{display:none}
+@media(hover:none){.mg-open{opacity:1;transform:none}}
+.k .mg-card figcaption,.k .mr-devs figcaption,.k .mr-one figcaption,.k .mg-card li{font-weight:400;letter-spacing:0;text-transform:none}
+.k .mg-card figcaption small{font-weight:600}.k .mg-card figcaption h4,.k .mr-devs figcaption b,.k .mr-one figcaption b{font-weight:700}
+@media(max-width:1180px){.mg-grid{gap:56px 28px}.mr-devs{gap:24px}.mr-row{gap:36px}}
+@media(max-width:860px){
+ .mg-grid{grid-template-columns:minmax(0,1fr);gap:52px}
+ .mg-open{right:10px;bottom:10px;padding:7px 12px;font-size:13px}.mg-open svg{width:14px;height:14px}
+ .mr-devs{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px 18px}
+ .mr-desk{grid-column:1/-1}
+ .mr-row{display:flex;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 24px;gap:18px;margin:56px -24px 0;padding:4px 24px 12px;scrollbar-width:none}
+ .mr-row::-webkit-scrollbar{display:none}
+ .mr-one{flex:0 0 min(62%,260px);scroll-snap-align:start}
+ .mr-one:last-child{margin-right:24px}
+ .mr-hint{display:block;text-align:right;font-size:14px;font-weight:600;color:var(--lite);margin-top:8px}
+ .mr-devs figcaption,.mr-one figcaption{font-size:14px}.mr-devs figcaption b,.mr-one figcaption b{font-size:15.5px}
+ .mr-tab .mr-scr{border-width:6px;border-radius:16px}.mr-ph .mr-scr{border-width:4px;border-radius:18px}
+}
+@media(prefers-reduced-motion:reduce){.mg-shot,.mg-open{transition:none}.mg-shot:hover{transform:none}}
+</style>
+<style>
+/* Logo: half wireframe, half finished. Pointing at it finishes the other half and the shapes around it turn and drift */
+.um{display:block;flex:none;overflow:visible}.um-l{clip-path:inset(0 0 0 100%);transition:clip-path .45s cubic-bezier(.23,1,.32,1)}
+a:hover>.um .um-l,a:focus-visible>.um .um-l{clip-path:inset(0)}
+.um g{transform-box:fill-box;transform-origin:center;transition:transform .55s cubic-bezier(.23,1,.32,1)}
+a:hover>.um .um-a,a:focus-visible>.um .um-a{transform:translate(1px,-1.5px) scale(1.15)}a:hover>.um .um-b,a:focus-visible>.um .um-b{transform:translateY(-3px) rotate(90deg)}a:hover>.um .um-c,a:focus-visible>.um .um-c{transform:translateY(-2px) rotate(120deg)}
+@media(max-width:600px){.um{width:41px;height:36px}.nav-brand,.kn-brand{gap:7px}}
+</style>
+</head>
+<body class="k k-nocturne">
+<nav class="kn" id="nav" aria-label="Main">
+ <a href="index.html" class="kn-brand" aria-label="Muhammad Usman, home"><svg class="um" width="46" height="40" viewBox="-6 -6.5 53 46" aria-hidden="true" focusable="false"><path d="M5.2 5.2H13.8V20A6.2 6.200 0 0 0 20 26.2V34.8A14.8 14.8 0 0 1 5.2 20Z" fill="none" stroke="#5F8A6B" stroke-width="2.4" stroke-linejoin="round"/><path class="um-l" d="M4 4H15V20A5 5 0 0 0 20 25V36A16 16 0 0 1 4 20Z" fill="#20372A"/><path d="M20 25A5 5 0 0 0 25 20V4H36V20A16 16 0 0 1 20 36Z" fill="#20372A"/><g class="um-a"><circle cx="42" cy="-1" r="3.6" fill="none" stroke="#E39A6C" stroke-width="2.2"/></g><g class="um-b"><rect x="-4.7" y="30.3" width="5.4" height="5.4" rx="1.2" fill="#6FA9CF" transform="rotate(12 -2 33)"/></g><g class="um-c"><path d="M41.5 31.8L44.44 37H38.56Z" fill="#A88BD0" stroke="#A88BD0" stroke-width="1.4" stroke-linejoin="round" transform="rotate(14 41.5 35)"/></g></svg><span class="kn-name">Muhammad Usman</span></a>
+ <div class="kn-links"><a href="index.html#work">Work</a><a class="kn-x" href="index.html#about">About</a><a class="kn-x" href="#contact">Contact</a>
+  <details class="kn-toc" id="toc"><summary>On this page</summary><div><a href="#overview">Overview</a><a href="#problem">Problem &amp; solution</a><a href="#journey">User journey</a><a href="#system">Design system</a><a href="#screens">Wireframes</a><a href="#final-screens">Final screens</a><a href="#edge-cases">Edge cases</a><a href="#results">Design review</a><a href="#reflections">Reflections</a></div></details></div>
+ <a href="#contact" class="kn-cta">Let's Talk</a>
+ <span class="kn-line" aria-hidden="true"></span>
+</nav>
+<nav class="k-rail" id="rail" aria-label="Where you are on this page"><ol><li><a href="#overview"><span>Overview</span><i></i></a></li><li><a href="#problem"><span>Problem &amp; solution</span><i></i></a></li><li><a href="#journey"><span>User journey</span><i></i></a></li><li><a href="#system"><span>Design system</span><i></i></a></li><li><a href="#screens"><span>Wireframes</span><i></i></a></li><li><a href="#final-screens"><span>Final screens</span><i></i></a></li><li><a href="#edge-cases"><span>Edge cases</span><i></i></a></li><li><a href="#results"><span>Design review</span><i></i></a></li><li><a href="#reflections"><span>Reflections</span><i></i></a></li></ol></nav>
+<main>
+
+<section class="k-hero">
+ <div class="k-wrap">
+  <div class="k-top">
+   <svg class="sk k-sk1" viewBox="0 0 70 70" fill="none" aria-hidden="true"><rect x="8" y="8" width="54" height="54" rx="4" stroke="#9DB8A3" stroke-width="2" stroke-dasharray="4 3"/><path d="M8 35H62M35 8V62" stroke="#9DB8A3" stroke-width="1.5" stroke-dasharray="3 3"/></svg><svg class="sk k-sk2" viewBox="0 0 55 55" fill="none" aria-hidden="true"><circle cx="27.500" cy="27.500" r="22" stroke="#E8B08C" stroke-width="2" stroke-dasharray="4 3"/><circle cx="27.500" cy="27.500" r="10" stroke="#E8B08C" stroke-width="1.500" stroke-dasharray="3 3"/></svg><svg class="sk k-sk3" viewBox="0 0 45 45" fill="none" aria-hidden="true"><path d="M22.500 5L27 17H40L29.500 25L33 38L22.500 30L12 38L15.500 25L5 17H18Z" stroke="#8BBBDA" stroke-width="1.800" stroke-dasharray="3 3"/></svg>
+   <p class="k-hand">Case study 04 · Concept · 2026</p>
+   <h1>Nocturne <em>Where Legends Rest</em></h1>
+  </div>
+  <div class="k-low">
+   <div class="k-say"><p class="k-lead">Nocturne is a concept game library that treats every game as part of a player's story. Most platforms reduce that story to playtime and trophy counts. Nocturne turns the collection into a personal museum, with shelves, journals, and galleries that keep the memories behind the numbers.</p><div class="k-btns"><a class="k-bt k-dark" href="#final-screens">See the final screens <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a><a class="k-bt" href="#overview">Read the case study</a></div></div>
+   <div class="k-show"><div class="k-cover k-vid"><video id="promo" class="k-promo" src="images/nocturne-promo.mp4" poster="images/nocturne-promo-poster.webp" width="1440" height="1080" loop playsinline preload="metadata" aria-label="Short promo for Nocturne: a player with a lantern walks a candle-lit museum, where three problems with game libraries turn into a journal, shelves and a gallery"></video>
+<button type="button" class="k-sound on" id="soundBtn"><span class="s-off"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l4 6M21 9l-4 6"/></svg>Sound on</span><span class="s-on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg>Mute</span></button><span class="k-hold" aria-hidden="true"><i></i><span id="holdTxt">Hold to pause</span></span></div>
+    <p class="k-cap"><span class="k-hand">final screens from Nocturne</span></p></div>
+  </div>
+  <dl class="k-facts k-r"><div><dt>Role</dt><dd>Solo designer</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Platform</dt><dd>Desktop-first</dd></div><div><dt>Audience</dt><dd>Ages 22–40</dd></div><div class=k-wide><dt>Tools</dt><dd>Figma&nbsp;· FigJam&nbsp;· Adobe Illustrator&nbsp;· Claude &amp; Claude&nbsp;Code&nbsp;· ChatGPT&nbsp;· Figma&nbsp;AI</dd></div><div><dt>How AI helped</dt><dd>Faster UX and research work</dd></div><div><dt>Featured screens</dt><dd>4</dd></div></dl>
+ </div>
+</section>
+
+<section class="k-sec k-warm" id="overview">
+ <div class="k-wrap">
+<header class="k-head k-r"><p class="k-hand">Project Overview</p><h2>Designing a <em>legacy</em></h2><p class=k-sub>Nocturne started with one idea: gamers spend thousands of hours building bonds with their games, but game platforms turn those memories into plain numbers.</p></header><div class="k-two k-r"><div class="k-big"><h3>The Vision</h3><p>What if your game library felt less like a spreadsheet and more like a walk through your own museum? Each game is a leather-bound book. Each achievement is a framed picture. Each memory is written on old paper.</p><p>Nocturne replaces plain tools with something special. It gives gamers a place that respects how much their games mean to them.</p></div><div><h3>Full Ownership</h3><ul class="k-list"><li>Full UI and UX design (mostly UI, with UX support)</li><li>Research: I compared gaming platforms and read what the gaming community says</li><li>App structure and content plan</li><li>Wireframes and detailed prototypes in Figma</li><li>Visual design system (4 fonts, gold, burgundy, and emerald colors)</li><li>Interaction design and small animations in Figma</li><li>Usability checks against design rules, then improvements</li></ul></div></div><div class="k-rules k-r"><h3>Self-Imposed Constraints</h3><ul class="k-pl"><li>Contrast and readability considered (text contrast checked to WCAG AA)</li><li>Dark theme first, for evening gaming</li><li>8px grid</li><li>Desktop first</li><li>Game titles are real, all player data is made up</li></ul></div>
+ </div>
+</section>
+
+<section class="k-sec " id="problem">
+ <div class="k-wrap">
+<header class="k-head k-r"><p class="k-hand">Design approach</p><h2>Problem &amp; <em>Solution</em></h2><p class=k-sub>Three ways conventional game libraries overlook personal stories, and how Nocturne brings those stories back.</p></header><div class="k-pairs"><div class="k-pairs-h" aria-hidden="true"><span>The problem</span><span>What I did</span></div><div class="k-pair k-r"><div class="k-prob"><small>Problem 1</small><h3>Libraries only show playtime and trophies</h3></div>
+<div class="k-mid"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></div>
+<div class="k-fix"><small>Fixes 1</small><h3>A journal for every game</h3><p>Write down why it mattered</p></div></div><div class="k-pair k-r"><div class="k-prob"><small>Problem 2</small><h3>Memories of games get lost</h3></div>
+<div class="k-mid"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></div>
+<div class="k-fix"><small>Fixes 2</small><h3>Shelves like a personal museum</h3><p>Curate your collection</p></div></div><div class="k-pair k-r"><div class="k-prob"><small>Problem 3</small><h3>No way to show what a game meant</h3></div>
+<div class="k-mid"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></div>
+<div class="k-fix"><small>Fixes 3</small><h3>Achievement galleries</h3><p>Show only the moments that matter</p></div></div></div><p class="k-note k-r">These are design assumptions, not findings from testing with real users.</p>
+ </div>
+</section>
+
+<section class="k-sec k-deep" id="journey">
+ <div class="k-wrap">
+<header class="k-head k-r"><p class="k-hand">User Journey · Assumptions</p><h2>From import to <em>exhibition</em></h2><p class=k-sub>Five proposed steps from linking accounts to sharing a gaming story in a public exhibition.</p></header><ol class="k-flow"><li class="k-r"><span class="k-n">1</span><h3>Connect &amp; Import</h3><p>Link your Steam, PlayStation, or Xbox account. Your games appear on the Archive shelves by themselves, with play time, achievements, and purchase dates.</p></li><li class="k-r"><span class="k-n">2</span><h3>Explore Artifacts</h3><p>Click any game spine on the shelf. Its page opens with the box art in a decorative frame, your "Hours Cherished" play time, and space for your notes.</p></li><li class="k-r"><span class="k-n">3</span><h3>Write Your Story</h3><p>Open the Chronicle and write about a moment that matters to you. Entries link to games, get a date and time automatically, and can include screenshots or clips.</p></li><li class="k-r"><span class="k-n">4</span><h3>Curate Your Gallery</h3><p>Pin your rarest achievements to the Gallery. Each one gets a decorative frame, a rarity percentage like a museum label, and your own note.</p></li><li class="k-r"><span class="k-n">5</span><h3>Share Your Legacy</h3><p>Your public profile becomes a museum show. Other collectors can browse your shelves, read your chronicle, and find new games through your eyes.</p></li></ol>
+ </div>
+</section>
+
+<section class="k-sec k-warm" id="system">
+ <div class="k-wrap">
+<header class="k-head k-r"><p class="k-hand">Design System</p><h2>Late 1800s <em>antiquarian</em> aesthetic</h2><p class=k-sub>A look inspired by old libraries, brass details, and aged paper. Every part adds to the feeling of a personal museum.</p></header><div class="k-subh k-r"><h3>Color Palette</h3></div><ul class="k-pal k-r"><li><span style="background:#3D1E1E"></span><b>Burgundy</b></li><li><span style="background:#C4A747"></span><b>Gold</b></li><li><span style="background:#1A1A1A"></span><b>Charcoal</b></li><li><span style="background:#F4EFE4"></span><b>Cream</b></li><li><span style="background:#2D4A3F"></span><b>Emerald</b></li></ul><div class="k-subh k-r"><h3>Mood Badges</h3></div><ul class="k-pal k-r"><li><span style="background:#B91C1C"></span><b>Passion</b></li><li><span style="background:#0E7490"></span><b>Mystery</b></li><li><span style="background:#D97706"></span><b>Joy</b></li><li><span style="background:#4338CA"></span><b>Depth</b></li><li><span style="background:#92400E"></span><b>Nostalgia</b></li></ul><div class="k-subh k-r"><h3>Typography</h3></div><div class="k-raw k-fit k-type" data-w="860" data-vp="861"><div class="k-in"><div class="type-sample">
+ <div class="type-name">Headlines</div>
+ <div class="type-preview-serif">Cormorant Garamond</div>
+ </div><div class="type-sample">
+ <div class="type-name">Body</div>
+ <div class="type-preview-body">Lora, easy to read for long text</div>
+ </div><div class="type-sample">
+ <div class="type-name">UI / Labels</div>
+ <div class="type-preview-mono">IBM Plex Mono, for archive data</div>
+ </div></div></div><div class="k-subh k-r"><h3>Visual Elements</h3><p>Old paper texture, leather layers, brass borders, wax seal graphics, candlelight glow, and library badges. Custom old-style icons replace modern line icons everywhere.</p></div>
+ </div>
+</section>
+
+<section class="k-sec " id="screens">
+ <div class="k-wrap">
+<header class="k-head k-r"><p class="k-hand">Low-Fidelity Wireframes</p><h2>Core screen <em>structures</em></h2><p class=k-sub>Four basic layouts that follow the main user journey. Each wireframe focuses on order, where content goes, and how people move through it, before any styling.</p></header><div class="k-wf k-wf2"><figure class="k-r"><figcaption>01 The Archive: Library View</figcaption><div class="k-raw k-fit " data-w="528" data-vp="0"><div class="k-in"><div class="wf-frame">
+ <div class="wf-frame-bar">
+ <div class="wf-frame-dot"></div>
+ <div class="wf-frame-dot"></div>
+ <div class="wf-frame-dot"></div>
+ </div>
+ <svg class="wf-svg" viewBox="0 0 560 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <rect width="560" height="380" fill="#FAFCFA"/>
+ <rect x="0" y="0" width="140" height="380" fill="#F0F2EE" stroke="#D0D5CB" stroke-width="1"/>
+ <rect x="16" y="20" width="108" height="14" rx="3" fill="#D0D5CB"/>
+ <rect x="16" y="48" width="80" height="10" rx="2" fill="#E0E3DC"/>
+ <rect x="16" y="66" width="92" height="10" rx="2" fill="#E0E3DC"/>
+ <rect x="16" y="84" width="72" height="10" rx="2" fill="#2D4A3F" opacity=".15"/>
+ <rect x="16" y="102" width="88" height="10" rx="2" fill="#E0E3DC"/>
+ <text x="160" y="36" font-family="Cormorant Garamond,serif" font-size="20" font-weight="700" fill="#2C2820">My Archive</text>
+ <text x="160" y="68" font-family="IBM Plex Mono,monospace" font-size="8" fill="#7A7366" letter-spacing="1.5">FAVORITES</text>
+ <rect x="156" y="76" width="388" height="2" fill="#C4A747" opacity=".3"/>
+ <rect x="160" y="82" width="36" height="70" rx="3" fill="#E8E3D6" stroke="#D0C9B8" stroke-width="1"/>
+ <rect x="202" y="82" width="36" height="70" rx="3" fill="#E8E3D6" stroke="#D0C9B8" stroke-width="1"/>
+ <rect x="244" y="82" width="36" height="70" rx="3" fill="#E8E3D6" stroke="#D0C9B8" stroke-width="1"/>
+ <rect x="286" y="82" width="36" height="70" rx="3" fill="#E8E3D6" stroke="#D0C9B8" stroke-width="1"/>
+ <rect x="328" y="82" width="36" height="70" rx="3" fill="#E8E3D6" stroke="#D0C9B8" stroke-width="1"/>
+ <rect x="370" y="82" width="36" height="70" rx="3" fill="#E8E3D6" stroke="#D0C9B8" stroke-width="1"/>
+ <rect x="412" y="82" width="36" height="70" rx="3" fill="#E8E3D6" stroke="#D0C9B8" stroke-width="1"/>
+ <rect x="454" y="82" width="36" height="70" rx="3" fill="#E8E3D6" stroke="#D0C9B8" stroke-width="1"/>
+ <rect x="496" y="82" width="36" height="70" rx="3" fill="#E8E3D6" stroke="#D0C9B8" stroke-width="1"/>
+ <rect x="156" y="156" width="388" height="4" rx="1" fill="#D0C9B8"/>
+ <text x="160" y="178" font-family="IBM Plex Mono,monospace" font-size="8" fill="#7A7366" letter-spacing="1.5">NARRATIVES</text>
+ <rect x="156" y="186" width="388" height="2" fill="#C4A747" opacity=".3"/>
+ <rect x="160" y="192" width="36" height="70" rx="3" fill="#E8E3D6" stroke="#D0C9B8" stroke-width="1"/>
+ <rect x="202" y="192" width="36" height="70" rx="3" fill="#E8E3D6" stroke="#D0C9B8" stroke-width="1"/>
+ <rect x="244" y="192" width="36" height="70" rx="3" fill="#E8E3D6" stroke="#D0C9B8" stroke-width="1"/>
+ <rect x="286" y="192" width="36" height="70" rx="3" fill="#E8E3D6" stroke="#D0C9B8" stroke-width="1"/>
+ <rect x="328" y="192" width="36" height="70" rx="3" fill="#E8E3D6" stroke="#D0C9B8" stroke-width="1"/>
+ <rect x="370" y="192" width="36" height="70" rx="3" fill="#E8E3D6" stroke="#D0C9B8" stroke-width="1"/>
+ <rect x="156" y="266" width="388" height="4" rx="1" fill="#D0C9B8"/>
+ <rect x="156" y="290" width="388" height="76" rx="6" fill="#F5F3EE" stroke="#E0DDD6" stroke-width="1"/>
+ <text fill="#716B5F" x="172" y="310" font-family="IBM Plex Mono,monospace" font-size="8" letter-spacing="1">TOTAL GAMES</text>
+ <text x="172" y="328" font-family="Cormorant Garamond,serif" font-size="20" font-weight="700" fill="#2C2820">247</text>
+ <text fill="#716B5F" x="296" y="310" font-family="IBM Plex Mono,monospace" font-size="8" letter-spacing="1">HOURS CHERISHED</text>
+ <text x="296" y="328" font-family="Cormorant Garamond,serif" font-size="20" font-weight="700" fill="#2C2820">4,182</text>
+ </svg>
+ </div></div></div></figure><figure class="k-r"><figcaption>02 Artifact: Game Detail Page</figcaption><div class="k-raw k-fit " data-w="528" data-vp="0"><div class="k-in"><div class="wf-frame">
+ <div class="wf-frame-bar">
+ <div class="wf-frame-dot"></div>
+ <div class="wf-frame-dot"></div>
+ <div class="wf-frame-dot"></div>
+ </div>
+ <svg class="wf-svg" viewBox="0 0 560 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <rect width="560" height="380" fill="#FAF6ED"/>
+ <rect x="20" y="12" width="120" height="14" rx="2" fill="#E8E3D6"/>
+ <rect x="20" y="32" width="80" height="10" rx="2" fill="#E8E3D6"/>
+ <rect x="20" y="56" width="520" height="1" fill="#C4A747" opacity=".15"/>
+ <rect x="20" y="70" width="240" height="160" rx="8" fill="#E8E3D6" stroke="#D0C9B8" stroke-width="1"/>
+ <text fill="#666156" x="100" y="155" font-family="Cormorant Garamond,serif" font-size="14" text-anchor="middle">Box Art</text>
+ <rect x="280" y="70" width="260" height="20" rx="3" fill="#E8E3D6"/>
+ <text x="288" y="84" font-family="Cormorant Garamond,serif" font-size="12" font-weight="700" fill="#2C2820">Game Title Artifact Page</text>
+ <rect x="280" y="100" width="120" height="28" rx="4" fill="#FAF6ED" stroke="#C4A747" stroke-width="1" stroke-opacity=".3"/>
+ <text fill="#7D6B2D" x="296" y="118" font-family="IBM Plex Mono,monospace" font-size="8">482 Hrs Cherished</text>
+ <rect x="280" y="140" width="260" height="8" rx="2" fill="#E8E3D6"/>
+ <rect x="280" y="156" width="220" height="8" rx="2" fill="#E8E3D6"/>
+ <rect x="280" y="172" width="240" height="8" rx="2" fill="#E8E3D6"/>
+ <rect x="280" y="196" width="160" height="34" rx="6" fill="#2D4A3F" opacity=".08" stroke="#2D4A3F" stroke-width="1" stroke-opacity=".15"/>
+ <text fill="#2D4A3F" x="320" y="218" font-family="IBM Plex Mono,monospace" font-size="9">Write a Note</text>
+ <rect x="20" y="250" width="520" height="1" fill="#C4A747" opacity=".15"/>
+ <text fill="#736C60" x="20" y="278" font-family="IBM Plex Mono,monospace" font-size="8" letter-spacing="1.5">COLLECTOR'S NOTES</text>
+ <rect x="20" y="290" width="520" height="72" rx="6" fill="#fff" stroke="#E0DDD6" stroke-width="1"/>
+ <text fill="#2C2820" x="36" y="314" font-family="Lora,serif" font-size="10" font-style="italic">This was the game that taught me patience...</text>
+ <text fill="#2C2820" x="36" y="334" font-family="Lora,serif" font-size="10" font-style="italic">Every death was a lesson. Every victory, earned.</text>
+ </svg>
+ </div></div></div></figure><figure class="k-r"><figcaption>03 The Chronicle: Journal View</figcaption><div class="k-raw k-fit " data-w="528" data-vp="0"><div class="k-in"><div class="wf-frame">
+ <div class="wf-frame-bar">
+ <div class="wf-frame-dot"></div>
+ <div class="wf-frame-dot"></div>
+ <div class="wf-frame-dot"></div>
+ </div>
+ <svg class="wf-svg" viewBox="0 0 560 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <rect width="560" height="380" fill="#FAF6ED"/>
+ <rect x="0" y="0" width="200" height="380" fill="#F0EDE3"/>
+ <text x="20" y="28" font-family="Cormorant Garamond,serif" font-size="16" font-weight="700" fill="#2C2820">Chronicle</text>
+ <text fill="#6D665B" x="20" y="44" font-family="IBM Plex Mono,monospace" font-size="7" letter-spacing="1">24 ENTRIES</text>
+ <line x1="36" y1="62" x2="36" y2="340" stroke="#C4A747" stroke-width="1.5" opacity=".25"/>
+ <circle cx="36" cy="76" r="6" fill="#C4A747" opacity=".7" stroke="#C4A747" stroke-width="1"/>
+ <rect x="52" y="68" width="128" height="18" rx="3" fill="#C4A747" opacity=".12" stroke="#C4A747" stroke-width="1" stroke-opacity=".15"/>
+ <text x="60" y="81" font-family="IBM Plex Mono,monospace" font-size="7" fill="#2C2820">Mar 15 · Elden Ring</text>
+ <circle cx="36" cy="112" r="4" fill="#C4A747" opacity=".25"/>
+ <rect x="52" y="104" width="128" height="16" rx="3" fill="#E8E3D6"/>
+ <circle cx="36" cy="148" r="4" fill="#C4A747" opacity=".25"/>
+ <rect x="52" y="140" width="128" height="16" rx="3" fill="#E8E3D6"/>
+ <circle cx="36" cy="184" r="4" fill="#C4A747" opacity=".25"/>
+ <rect x="52" y="176" width="128" height="16" rx="3" fill="#E8E3D6"/>
+ <rect x="220" y="38" width="120" height="18" rx="3" fill="#E8E3D6"/>
+ <text fill="#666156" x="228" y="50" font-family="IBM Plex Mono,monospace" font-size="8">ELDEN RING · MAR 2024</text>
+ <rect x="220" y="68" width="320" height="240" rx="6" fill="#fff" stroke="#E0DDD6" stroke-width="1"/>
+ <text x="236" y="92" font-family="Lora,serif" font-size="11" font-style="italic" fill="#2C2820">It was 2:47 AM. My hands were shaking.</text>
+ <text x="236" y="112" font-family="Lora,serif" font-size="11" font-style="italic" fill="#2C2820">I had tried this fight 47 times over three</text>
+ <text x="236" y="132" font-family="Lora,serif" font-size="11" font-style="italic" fill="#2C2820">days. When the final blow landed, I didn't</text>
+ <text x="236" y="152" font-family="Lora,serif" font-size="11" font-style="italic" fill="#2C2820">cheer. I just sat there in silence, feeling</text>
+ <text x="236" y="172" font-family="Lora,serif" font-size="11" font-style="italic" fill="#2C2820">something I can only describe as genuine</text>
+ <text x="236" y="192" font-family="Lora,serif" font-size="11" font-style="italic" fill="#2C2820">pride. No game has ever made me feel...</text>
+ <rect x="236" y="210" width="100" height="60" rx="3" fill="#E8E3D6" stroke="#D0C9B8" stroke-width="1"/>
+ <text fill="#666157" x="262" y="244" font-family="IBM Plex Mono,monospace" font-size="7">screenshot</text>
+ <rect x="220" y="324" width="100" height="32" rx="6" fill="#2D4A3F" opacity=".12" stroke="#2D4A3F" stroke-width="1" stroke-opacity=".2"/>
+ <text fill="#2D4A3F" x="246" y="344" font-family="IBM Plex Mono,monospace" font-size="9">Publish</text>
+ <rect x="328" y="324" width="100" height="32" rx="6" fill="#F5F3EE" stroke="#E0DDD6" stroke-width="1"/>
+ <text fill="#716B5F" x="348" y="344" font-family="IBM Plex Mono,monospace" font-size="9">Save Draft</text>
+ </svg>
+ </div></div></div></figure><figure class="k-r"><figcaption>04 The Gallery: Exhibition View</figcaption><div class="k-raw k-fit " data-w="528" data-vp="0"><div class="k-in"><div class="wf-frame">
+ <div class="wf-frame-bar">
+ <div class="wf-frame-dot"></div>
+ <div class="wf-frame-dot"></div>
+ <div class="wf-frame-dot"></div>
+ </div>
+ <svg class="wf-svg" viewBox="0 0 560 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <rect width="560" height="380" fill="#1A1A1A"/>
+ <text x="24" y="32" font-family="Cormorant Garamond,serif" font-size="18" font-weight="700" fill="#F4EFE4">My Exhibition</text>
+ <text fill="#8B857A" x="24" y="48" font-family="IBM Plex Mono,monospace" font-size="8" letter-spacing="1">42 ARTIFACTS ON DISPLAY</text>
+ <rect x="24" y="66" width="120" height="136" rx="4" fill="#2C2820" stroke="#C4A747" stroke-width="1.5" stroke-opacity=".3"/>
+ <rect x="34" y="76" width="100" height="72" rx="2" fill="#3A3630"/>
+ <text x="34" y="178" font-family="Cormorant Garamond,serif" font-size="10" fill="#F4EFE4">Malenia Slayer</text>
+ <text fill="#C4A747" x="34" y="192" font-family="IBM Plex Mono,monospace" font-size="8">1.3% rarity</text>
+ <rect x="156" y="66" width="120" height="136" rx="4" fill="#2C2820" stroke="#C4A747" stroke-width="1.5" stroke-opacity=".3"/>
+ <rect x="166" y="76" width="100" height="72" rx="2" fill="#3A3630"/>
+ <text x="166" y="178" font-family="Cormorant Garamond,serif" font-size="10" fill="#F4EFE4">Platinum GOW</text>
+ <text fill="#C4A747" x="166" y="192" font-family="IBM Plex Mono,monospace" font-size="8">0.8% rarity</text>
+ <rect x="288" y="66" width="120" height="136" rx="4" fill="#2C2820" stroke="#C4A747" stroke-width="1.5" stroke-opacity=".3"/>
+ <rect x="298" y="76" width="100" height="72" rx="2" fill="#3A3630"/>
+ <text x="298" y="178" font-family="Cormorant Garamond,serif" font-size="10" fill="#F4EFE4">Hades 100%</text>
+ <text fill="#C4A747" x="298" y="192" font-family="IBM Plex Mono,monospace" font-size="8">2.1% rarity</text>
+ <rect x="420" y="66" width="120" height="136" rx="4" fill="#2C2820" stroke="#C4A747" stroke-width="1.5" stroke-opacity=".3"/>
+ <rect x="430" y="76" width="100" height="72" rx="2" fill="#3A3630"/>
+ <text x="430" y="178" font-family="Cormorant Garamond,serif" font-size="10" fill="#F4EFE4">Celeste Clear</text>
+ <text fill="#C4A747" x="430" y="192" font-family="IBM Plex Mono,monospace" font-size="8">3.2% rarity</text>
+ <rect x="24" y="218" width="120" height="136" rx="4" fill="#2C2820" stroke="#C4A747" stroke-width="1.5" stroke-opacity=".3"/>
+ <rect x="34" y="228" width="100" height="72" rx="2" fill="#3A3630"/>
+ <text x="34" y="330" font-family="Cormorant Garamond,serif" font-size="10" fill="#F4EFE4">Speedrunner</text>
+ <text fill="#C4A747" x="34" y="344" font-family="IBM Plex Mono,monospace" font-size="8">0.5% rarity</text>
+ <rect x="156" y="218" width="120" height="136" rx="4" fill="#2C2820" stroke="#C4A747" stroke-width="1.5" stroke-opacity=".3"/>
+ <rect x="166" y="228" width="100" height="72" rx="2" fill="#3A3630"/>
+ <text x="166" y="330" font-family="Cormorant Garamond,serif" font-size="10" fill="#F4EFE4">No Death Run</text>
+ <text fill="#C4A747" x="166" y="344" font-family="IBM Plex Mono,monospace" font-size="8">0.3% rarity</text>
+ <rect x="288" y="218" width="120" height="136" rx="4" fill="#2C2820" stroke="#C4A747" stroke-width="1.5" stroke-opacity=".3"/>
+ <rect x="298" y="228" width="100" height="72" rx="2" fill="#3A3630"/>
+ <text x="298" y="330" font-family="Cormorant Garamond,serif" font-size="10" fill="#F4EFE4">Lore Master</text>
+ <text fill="#C4A747" x="298" y="344" font-family="IBM Plex Mono,monospace" font-size="8">1.7% rarity</text>
+ <rect x="420" y="218" width="120" height="136" rx="4" fill="none" stroke="#3A3630" stroke-width="2" stroke-dasharray="6 4"/>
+ <text x="456" y="290" font-family="IBM Plex Mono,monospace" font-size="22" fill="#3A3630">+</text>
+ <text fill="#898683" x="446" y="310" font-family="IBM Plex Mono,monospace" font-size="8">Add Item</text>
+ </svg>
+ </div></div></div></figure></div>
+ </div>
+</section>
+
+<section class="k-sec k-tint" id="outcome">
+ <div class="k-wrap">
+<header class="k-head k-r"><p class="k-hand">Outcome</p><h2>Designed with <em>intention</em></h2><p class=k-sub>Nocturne explores how gaming platforms could reflect the feelings people have about play. Every game is treated like a museum piece and every achievement like an exhibit. This turns plain libraries into living personal museums.</p></header><dl class="k-stats k-r"><div><dt>Featured Screens</dt><dd>4</dd></div><div><dt>Wireframes</dt><dd>4</dd></div><div><dt>Design System</dt><dd>1</dd></div></dl>
+ </div>
+</section>
+
+<section class="k-sec k-deep k-final" id="final-screens">
+ <div class="k-wrap">
+<header class="k-head k-r"><p class="k-hand">Final Screens: Detailed Designs</p><h2>Nocturne <em>UI</em></h2><p class=k-sub>Four finished screens that bring the museum idea to life, from library shelves to gallery exhibits.</p></header><article class="k-shot"><div class="k-subh"><small>Screen 01</small><h3>The <em>Archive</em></h3><p>Your game library as old bookshelves. Each spine uses the main colors of its game, with a glowing mood badge below. Shelves are sorted into Favorites, Narratives, and Worlds, on warm wood.</p><ul class="k-pl"><li>Book Spines</li><li>Mood Badges</li><li>Shelf Sorting</li><li>Stats Bar</li></ul></div><div class="k-raw "><div class="screen-frame tilt-l">
+ <div class="frame-bar"><div class="frame-dot"></div><div class="frame-dot"></div><div class="frame-dot"></div><span class="frame-url">nocturne.app/archive</span></div>
+ <div class="frame-screen">
+ <svg viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+ <linearGradient id="shelf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A2F20"/><stop offset=".5" stop-color="#2C2218"/><stop offset="1" stop-color="#1E1810"/></linearGradient>
+ <linearGradient id="sidebar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A1610"/><stop offset="1" stop-color="#12100C"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ </defs>
+ <rect width="800" height="520" fill="#0E0B07"/>
+ <rect x="0" y="0" width="180" height="520" fill="url(#sidebar)"/>
+ <rect x="0" y="0" width="180" height="520" fill="url(#sidebar)" opacity=".5"/>
+ <circle cx="36" cy="32" r="14" fill="none" stroke="#C4A747" stroke-width="1.5" opacity=".6"/>
+ <text x="32" y="37" font-family="Cormorant Garamond,serif" font-size="14" font-weight="700" fill="#C4A747" opacity=".95">N</text>
+ <text x="58" y="36" font-family="Cormorant Garamond,serif" font-size="16" font-weight="700" fill="#F4EFE4">Nocturne</text>
+ <rect x="16" y="72" width="148" height="32" rx="6" fill="#C4A747" opacity=".08"/>
+ <text x="42" y="92" font-family="DM Sans,sans-serif" font-size="12" font-weight="600" fill="#C4A747">📚 The Archive</text>
+ <text x="42" y="124" font-family="DM Sans,sans-serif" font-size="12" fill="#A8A091">✏️ Chronicle</text>
+ <text x="42" y="152" font-family="DM Sans,sans-serif" font-size="12" fill="#A8A091">🖼 Gallery</text>
+ <text x="42" y="180" font-family="DM Sans,sans-serif" font-size="12" fill="#A8A091">🔒 Vault</text>
+ <text x="42" y="208" font-family="DM Sans,sans-serif" font-size="12" fill="#A8A091">⚖️ Exchange</text>
+ <text x="42" y="236" font-family="DM Sans,sans-serif" font-size="12" fill="#A8A091">🕯 Fellowship</text>
+ <line x1="16" y1="264" x2="164" y2="264" stroke="#C4A747" stroke-opacity=".1"/>
+ <text x="24" y="480" font-family="IBM Plex Mono,monospace" font-size="8" fill="#A8A091" letter-spacing="1.2">TOTAL GAMES</text>
+ <text x="24" y="500" font-family="Cormorant Garamond,serif" font-size="22" font-weight="700" fill="#F4EFE4">247</text>
+ <text x="100" y="480" font-family="IBM Plex Mono,monospace" font-size="8" fill="#A8A091" letter-spacing="1.2">HOURS</text>
+ <text x="100" y="500" font-family="Cormorant Garamond,serif" font-size="22" font-weight="700" fill="#F4EFE4">4,182</text>
+ <text x="204" y="44" font-family="Cormorant Garamond,serif" font-size="26" font-weight="700" fill="#F4EFE4">My Archive</text>
+ <rect x="204" y="56" width="80" height="3" rx="1" fill="#C4A747" opacity=".3"/>
+ <rect x="560" y="20" width="220" height="34" rx="8" fill="#1A1610" stroke="#C4A747" stroke-opacity=".12"/>
+ <text x="580" y="42" font-family="DM Sans,sans-serif" font-size="12" fill="#A8A091">Search archive…</text>
+ <text x="204" y="90" font-family="IBM Plex Mono,monospace" font-size="9" font-weight="600" fill="#C4A747" letter-spacing="2" opacity=".95">FAVORITES</text>
+ <rect x="196" y="200" width="590" height="8" rx="2" fill="url(#shelf)"/>
+ <rect x="210" y="100" width="48" height="100" rx="4" fill="#8B1A1A" stroke="#A52020" stroke-width=".5"/>
+ <text x="234" y="155" font-family="Cormorant Garamond,serif" font-size="9" fill="#F4EFE4" text-anchor="middle" transform="rotate(-90 234 155)" letter-spacing="1">ELDEN RING</text>
+ <circle cx="234" cy="190" r="4" fill="#B91C1C" opacity=".7"/>
+ <rect x="264" y="108" width="48" height="92" rx="4" fill="#1B3A5C" stroke="#2A5080" stroke-width=".5"/>
+ <text x="288" y="158" font-family="Cormorant Garamond,serif" font-size="9" fill="#F4EFE4" text-anchor="middle" transform="rotate(-90 288 158)" letter-spacing="1">HOLLOW KNIGHT</text>
+ <circle cx="288" cy="190" r="4" fill="#0E7490" opacity=".7"/>
+ <rect x="318" y="104" width="48" height="96" rx="4" fill="#5C3D1B" stroke="#7A5020" stroke-width=".5"/>
+ <text x="342" y="156" font-family="Cormorant Garamond,serif" font-size="9" fill="#F4EFE4" text-anchor="middle" transform="rotate(-90 342 156)" letter-spacing="1">ZELDA: TOTK</text>
+ <circle cx="342" cy="190" r="4" fill="#D97706" opacity=".7"/>
+ <rect x="372" y="112" width="48" height="88" rx="4" fill="#2D1B4E" stroke="#4A2D7A" stroke-width=".5"/>
+ <text x="396" y="160" font-family="Cormorant Garamond,serif" font-size="8" fill="#F4EFE4" text-anchor="middle" transform="rotate(-90 396 160)" letter-spacing="1">HADES</text>
+ <circle cx="396" cy="190" r="4" fill="#4338CA" opacity=".7"/>
+ <rect x="426" y="106" width="48" height="94" rx="4" fill="#4A2020" stroke="#6B3030" stroke-width=".5"/>
+ <text x="450" y="157" font-family="Cormorant Garamond,serif" font-size="8" fill="#F4EFE4" text-anchor="middle" transform="rotate(-90 450 157)" letter-spacing="1">GOD OF WAR</text>
+ <circle cx="450" cy="190" r="4" fill="#92400E" opacity=".7"/>
+ <rect x="480" y="110" width="48" height="90" rx="4" fill="#1A3D2F" stroke="#2D5C45" stroke-width=".5"/>
+ <text x="504" y="158" font-family="Cormorant Garamond,serif" font-size="8" fill="#F4EFE4" text-anchor="middle" transform="rotate(-90 504 158)" letter-spacing="1">CELESTE</text>
+ <circle cx="504" cy="190" r="4" fill="#B91C1C" opacity=".7"/>
+ <rect x="534" y="114" width="48" height="86" rx="4" fill="#3D3D1A" stroke="#5A5A28" stroke-width=".5"/>
+ <text x="558" y="160" font-family="Cormorant Garamond,serif" font-size="8" fill="#F4EFE4" text-anchor="middle" transform="rotate(-90 558 160)" letter-spacing="1">DISCO ELYSIUM</text>
+ <circle cx="558" cy="190" r="4" fill="#D97706" opacity=".7"/>
+ <rect x="588" y="108" width="48" height="92" rx="4" fill="#1B3048" stroke="#2A4A6E" stroke-width=".5"/>
+ <text x="612" y="158" font-family="Cormorant Garamond,serif" font-size="8" fill="#F4EFE4" text-anchor="middle" transform="rotate(-90 612 158)" letter-spacing="1">DARK SOULS III</text>
+ <circle cx="612" cy="190" r="4" fill="#0E7490" opacity=".7"/>
+ <rect x="642" y="102" width="48" height="98" rx="4" fill="#4E1B3D" stroke="#7A2D60" stroke-width=".5"/>
+ <text x="666" y="155" font-family="Cormorant Garamond,serif" font-size="8" fill="#F4EFE4" text-anchor="middle" transform="rotate(-90 666 155)" letter-spacing="1">PERSONA 5</text>
+ <circle cx="666" cy="190" r="4" fill="#4338CA" opacity=".7"/>
+ <rect x="696" y="108" width="48" height="92" rx="4" fill="#2A2A18" stroke="#4A4A28" stroke-width=".5"/>
+ <text x="720" y="158" font-family="Cormorant Garamond,serif" font-size="8" fill="#F4EFE4" text-anchor="middle" transform="rotate(-90 720 158)" letter-spacing="1">OUTER WILDS</text>
+ <circle cx="720" cy="190" r="4" fill="#D97706" opacity=".7"/>
+ <text x="204" y="232" font-family="IBM Plex Mono,monospace" font-size="9" font-weight="600" fill="#C4A747" letter-spacing="2" opacity=".95">NARRATIVES</text>
+ <rect x="196" y="340" width="590" height="8" rx="2" fill="url(#shelf)"/>
+ <rect x="210" y="242" width="48" height="98" rx="4" fill="#3D2020" stroke="#5A3030" stroke-width=".5"/>
+ <text x="234" y="295" font-family="Cormorant Garamond,serif" font-size="8" fill="#F4EFE4" text-anchor="middle" transform="rotate(-90 234 295)" letter-spacing="1">LAST OF US II</text>
+ <rect x="264" y="248" width="48" height="92" rx="4" fill="#203D3D" stroke="#305A5A" stroke-width=".5"/>
+ <text x="288" y="298" font-family="Cormorant Garamond,serif" font-size="8" fill="#F4EFE4" text-anchor="middle" transform="rotate(-90 288 298)" letter-spacing="1">RETURNAL</text>
+ <rect x="318" y="244" width="48" height="96" rx="4" fill="#2D2040" stroke="#4A3060" stroke-width=".5"/>
+ <text x="342" y="296" font-family="Cormorant Garamond,serif" font-size="8" fill="#F4EFE4" text-anchor="middle" transform="rotate(-90 342 296)" letter-spacing="1">JOURNEY</text>
+ <rect x="372" y="250" width="48" height="90" rx="4" fill="#3D3020" stroke="#5A4830" stroke-width=".5"/>
+ <text x="396" y="299" font-family="Cormorant Garamond,serif" font-size="8" fill="#F4EFE4" text-anchor="middle" transform="rotate(-90 396 299)" letter-spacing="1">FIREWATCH</text>
+ <rect x="426" y="246" width="48" height="94" rx="4" fill="#1A2D40" stroke="#2A4560" stroke-width=".5"/>
+ <text x="450" y="297" font-family="Cormorant Garamond,serif" font-size="8" fill="#F4EFE4" text-anchor="middle" transform="rotate(-90 450 297)" letter-spacing="1">INSIDE</text>
+ <rect x="196" y="370" width="590" height="70" rx="8" fill="#151210" stroke="#C4A747" stroke-opacity=".08"/>
+ <text x="220" y="392" font-family="IBM Plex Mono,monospace" font-size="8" fill="#A8A091" letter-spacing="1.2">COLLECTIONS</text>
+ <text x="220" y="420" font-family="Cormorant Garamond,serif" font-size="24" font-weight="700" fill="#F4EFE4">12</text>
+ <line x1="320" y1="380" x2="320" y2="430" stroke="#C4A747" stroke-opacity=".08"/>
+ <text x="340" y="392" font-family="IBM Plex Mono,monospace" font-size="8" fill="#A8A091" letter-spacing="1.2">PLATFORMS</text>
+ <text x="340" y="420" font-family="Cormorant Garamond,serif" font-size="24" font-weight="700" fill="#F4EFE4">3</text>
+ <line x1="420" y1="380" x2="420" y2="430" stroke="#C4A747" stroke-opacity=".08"/>
+ <text x="440" y="392" font-family="IBM Plex Mono,monospace" font-size="8" fill="#A8A091" letter-spacing="1.2">MOOD SPECTRUM</text>
+ <circle cx="450" cy="418" r="6" fill="#B91C1C" opacity=".7"/>
+ <circle cx="468" cy="418" r="6" fill="#0E7490" opacity=".7"/>
+ <circle cx="486" cy="418" r="6" fill="#D97706" opacity=".7"/>
+ <circle cx="504" cy="418" r="6" fill="#4338CA" opacity=".7"/>
+ <circle cx="522" cy="418" r="6" fill="#92400E" opacity=".7"/>
+ <rect x="196" y="458" width="590" height="50" rx="8" fill="#1A1610" stroke="#C4A747" stroke-opacity=".06"/>
+ <rect x="210" y="466" width="34" height="34" rx="4" fill="#3A2F20"/>
+ <text x="256" y="480" font-family="DM Sans,sans-serif" font-size="11" font-weight="600" fill="#F4EFE4">Currently Playing</text>
+ <text x="256" y="496" font-family="Lora,serif" font-size="11" font-style="italic" fill="#A8A091">Elden Ring Shadow of the Erdtree</text>
+ <text x="700" y="490" font-family="IBM Plex Mono,monospace" font-size="10" fill="#C4A747" opacity=".95">147h</text>
+ </svg>
+ </div>
+ </div></div></article><article class="k-shot"><div class="k-subh"><small>Screen 02</small><h3>The <em>Artifact</em></h3><p>Every game becomes a museum piece. The box art sits in a gold frame with a small name plate below. "Hours Cherished" replaces cold play time numbers, and notes are written on old paper. Data turns into memory.</p><ul class="k-pl"><li>Gold Frame</li><li>Museum Placard</li><li>Collector's Notes</li><li>Precious Moments</li></ul></div><div class="k-raw "><div class="screen-frame tilt-r">
+ <div class="frame-bar"><div class="frame-dot"></div><div class="frame-dot"></div><div class="frame-dot"></div><span class="frame-url">nocturne.app/artifact/elden-ring</span></div>
+ <div class="frame-screen">
+ <svg viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg">
+ <rect width="800" height="520" fill="#0E0B07"/>
+ <text x="30" y="32" font-family="IBM Plex Mono,monospace" font-size="10" fill="#A8A091">← BACK TO ARCHIVE</text>
+ <text x="30" y="72" font-family="Cormorant Garamond,serif" font-size="32" font-weight="700" fill="#F4EFE4">Elden Ring</text>
+ <text x="280" y="72" font-family="IBM Plex Mono,monospace" font-size="11" fill="#A8A091">2022 · FromSoftware · Action RPG</text>
+ <rect x="30" y="92" width="240" height="300" rx="6" fill="#1A1610" stroke="#C4A747" stroke-width="2.5" stroke-opacity=".4"/>
+ <rect x="30" y="92" width="240" height="300" rx="6" fill="none" stroke="#C4A747" stroke-width=".5" stroke-opacity=".15" stroke-dasharray="4 2"/>
+ <rect x="42" y="104" width="216" height="230" rx="3" fill="#2C2218"/>
+ <rect x="50" y="112" width="200" height="214" rx="2" fill="linear-gradient(#3A2820,#1E1410)"/>
+ <text x="150" y="200" font-family="Cormorant Garamond,serif" font-size="18" font-weight="700" fill="#C4A747" text-anchor="middle" opacity=".95">ELDEN RING</text>
+ <text x="150" y="224" font-family="IBM Plex Mono,monospace" font-size="8" fill="#A8A091" text-anchor="middle">Cover Art</text>
+ <rect x="42" y="342" width="216" height="40" rx="3" fill="#FAF6ED" stroke="#E0DDD6"/>
+ <text fill="#726D63" x="56" y="356" font-family="IBM Plex Mono,monospace" font-size="7" letter-spacing="1">FROM THE COLLECTION OF</text>
+ <text x="56" y="372" font-family="Cormorant Garamond,serif" font-size="13" font-weight="700" fill="#2C2820">Acquired Feb 2022</text>
+ <text x="300" y="116" font-family="IBM Plex Mono,monospace" font-size="9" fill="#C4A747" letter-spacing="2" opacity=".95">HOURS CHERISHED</text>
+ <text x="300" y="150" font-family="Cormorant Garamond,serif" font-size="42" font-weight="700" fill="#F4EFE4">147</text>
+ <text x="460" y="116" font-family="IBM Plex Mono,monospace" font-size="9" fill="#C4A747" letter-spacing="2" opacity=".95">MOOD</text>
+ <circle cx="472" cy="142" r="10" fill="#B91C1C" opacity=".7"/>
+ <text x="490" y="146" font-family="Lora,serif" font-size="13" font-style="italic" fill="#F4EFE4">Passion</text>
+ <text x="600" y="116" font-family="IBM Plex Mono,monospace" font-size="9" fill="#C4A747" letter-spacing="2" opacity=".95">LAST PLAYED</text>
+ <text x="600" y="146" font-family="Lora,serif" font-size="14" fill="#F4EFE4">3 weeks ago</text>
+ <line x1="300" y1="170" x2="770" y2="170" stroke="#C4A747" stroke-opacity=".1"/>
+ <text x="300" y="196" font-family="IBM Plex Mono,monospace" font-size="9" fill="#C4A747" letter-spacing="2" opacity=".95">COLLECTOR'S NOTES</text>
+ <rect x="300" y="208" width="470" height="100" rx="6" fill="#FAF6ED" stroke="#E0DDD6"/>
+ <text x="320" y="234" font-family="Lora,serif" font-size="13" font-style="italic" fill="#2C2820">This game taught me patience. Every death was a lesson, not a</text>
+ <text x="320" y="254" font-family="Lora,serif" font-size="13" font-style="italic" fill="#2C2820">punishment. Beating Malenia at 2:47 AM after 47 attempts over</text>
+ <text x="320" y="274" font-family="Lora,serif" font-size="13" font-style="italic" fill="#2C2820">three days felt like graduating from something real. No game</text>
+ <text fill="#726D63" x="320" y="294" font-family="Lora,serif" font-size="13" font-style="italic">has ever made me feel that kind of pride...</text>
+ <text x="300" y="336" font-family="IBM Plex Mono,monospace" font-size="9" fill="#C4A747" letter-spacing="2" opacity=".95">PRECIOUS MOMENTS</text>
+ <rect x="300" y="348" width="140" height="90" rx="6" fill="#1A1610" stroke="#C4A747" stroke-opacity=".1"/>
+ <rect x="308" y="356" width="124" height="54" rx="3" fill="#2C2218"/>
+ <text x="370" y="386" font-family="IBM Plex Mono,monospace" font-size="8" fill="#A8A091" text-anchor="middle">screenshot_01.jpg</text>
+ <text x="308" y="430" font-family="Lora,serif" font-size="10" font-style="italic" fill="#A8A091">Malenia defeated</text>
+ <rect x="452" y="348" width="140" height="90" rx="6" fill="#1A1610" stroke="#C4A747" stroke-opacity=".1"/>
+ <rect x="460" y="356" width="124" height="54" rx="3" fill="#2C2218"/>
+ <text x="522" y="386" font-family="IBM Plex Mono,monospace" font-size="8" fill="#A8A091" text-anchor="middle">screenshot_02.jpg</text>
+ <text x="460" y="430" font-family="Lora,serif" font-size="10" font-style="italic" fill="#A8A091">First Erdtree view</text>
+ <rect x="604" y="348" width="140" height="90" rx="6" fill="#1A1610" stroke="#C4A747" stroke-opacity=".1"/>
+ <rect x="612" y="356" width="124" height="54" rx="3" fill="#2C2218"/>
+ <text x="674" y="386" font-family="IBM Plex Mono,monospace" font-size="8" fill="#A8A091" text-anchor="middle">screenshot_03.jpg</text>
+ <text x="612" y="430" font-family="Lora,serif" font-size="10" font-style="italic" fill="#A8A091">Radahn festival</text>
+ <rect x="300" y="460" width="160" height="40" rx="8" fill="#2D4A3F" opacity=".55" stroke="#2D4A3F" stroke-opacity=".3"/>
+ <text x="345" y="484" font-family="IBM Plex Mono,monospace" font-size="11" fill="#A9D9C5">Add to Gallery</text>
+ <rect x="476" y="460" width="160" height="40" rx="8" fill="#3D1E1E" opacity=".8" stroke="#3D1E1E" stroke-opacity=".2"/>
+ <text x="515" y="484" font-family="IBM Plex Mono,monospace" font-size="11" fill="#F0B9B0">Write Chronicle</text>
+ </svg>
+ </div>
+ </div></div></article><article class="k-shot"><div class="k-subh"><small>Screen 03</small><h3>The <em>Chronicle</em></h3><p>A gaming journal on old paper with faint lines. A gold timeline on the left puts entries in date order, and the editor feels like writing in a leather diary. Entries link to games and can include photos or clips.</p><ul class="k-pl"><li>Gold Timeline</li><li>Parchment Editor</li><li>Media Attach</li><li>Draft/Publish</li></ul></div><div class="k-raw "><div class="screen-frame tilt-l">
+ <div class="frame-bar"><div class="frame-dot"></div><div class="frame-dot"></div><div class="frame-dot"></div><span class="frame-url">nocturne.app/chronicle</span></div>
+ <div class="frame-screen">
+ <svg viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg">
+ <rect width="800" height="520" fill="#0E0B07"/>
+ <rect x="0" y="0" width="260" height="520" fill="#12100C"/>
+ <text x="24" y="36" font-family="Cormorant Garamond,serif" font-size="22" font-weight="700" fill="#F4EFE4">My Chronicle</text>
+ <rect x="24" y="52" width="212" height="32" rx="7" fill="#2D4A3F" opacity=".55" stroke="#2D4A3F" stroke-opacity=".2"/>
+ <text x="100" y="72" font-family="IBM Plex Mono,monospace" font-size="11" fill="#A9D9C5" text-anchor="middle">+ New Entry</text>
+ <line x1="40" y1="100" x2="40" y2="500" stroke="#C4A747" stroke-width="2" stroke-opacity=".2"/>
+ <circle cx="40" cy="116" r="7" fill="#C4A747" stroke="#12100C" stroke-width="3"/>
+ <rect x="58" y="100" width="186" height="64" rx="6" fill="#1A1610" stroke="#C4A747" stroke-opacity=".3"/>
+ <text x="70" y="118" font-family="IBM Plex Mono,monospace" font-size="9" fill="#C4A747" opacity=".95">MAR 14, 2024</text>
+ <text x="70" y="136" font-family="Lora,serif" font-size="12" font-weight="600" fill="#F4EFE4">The Night I Beat</text>
+ <text x="70" y="152" font-family="Lora,serif" font-size="12" font-weight="600" fill="#F4EFE4">Malenia</text>
+ <circle cx="40" cy="192" r="5" fill="#7A7366" opacity=".4"/>
+ <rect x="58" y="178" width="186" height="52" rx="6" fill="#151210" stroke="#C4A747" stroke-opacity=".06"/>
+ <text x="70" y="196" font-family="IBM Plex Mono,monospace" font-size="9" fill="#A8A091">FEB 28, 2024</text>
+ <text x="70" y="214" font-family="Lora,serif" font-size="11" fill="#A8A091">First steps in Limgrave</text>
+ <circle cx="40" cy="258" r="5" fill="#7A7366" opacity=".4"/>
+ <rect x="58" y="244" width="186" height="52" rx="6" fill="#151210" stroke="#C4A747" stroke-opacity=".06"/>
+ <text x="70" y="262" font-family="IBM Plex Mono,monospace" font-size="9" fill="#A8A091">JAN 10, 2024</text>
+ <text x="70" y="280" font-family="Lora,serif" font-size="11" fill="#A8A091">Why I love Soulsborne</text>
+ <circle cx="40" cy="324" r="5" fill="#7A7366" opacity=".4"/>
+ <rect x="58" y="310" width="186" height="52" rx="6" fill="#151210" stroke="#C4A747" stroke-opacity=".06"/>
+ <text x="70" y="328" font-family="IBM Plex Mono,monospace" font-size="9" fill="#A8A091">DEC 25, 2023</text>
+ <text x="70" y="346" font-family="Lora,serif" font-size="11" fill="#A8A091">Opening day with Zelda</text>
+ <circle cx="40" cy="390" r="5" fill="#7A7366" opacity=".4"/>
+ <rect x="58" y="376" width="186" height="52" rx="6" fill="#151210" stroke="#C4A747" stroke-opacity=".06"/>
+ <text x="70" y="394" font-family="IBM Plex Mono,monospace" font-size="9" fill="#A8A091">NOV 3, 2023</text>
+ <text x="70" y="412" font-family="Lora,serif" font-size="11" fill="#A8A091">Hollow Knight's hidden path</text>
+ <text x="290" y="36" font-family="Cormorant Garamond,serif" font-size="26" font-weight="700" fill="#F4EFE4">The Night I Beat Malenia</text>
+ <rect x="290" y="48" width="140" height="22" rx="4" fill="#1A1610" stroke="#C4A747" stroke-opacity=".1"/>
+ <text x="302" y="62" font-family="IBM Plex Mono,monospace" font-size="9" fill="#A8A091">ELDEN RING · MAR 2024</text>
+ <circle cx="760" cy="30" r="18" fill="#3D1E1E" opacity=".1"/>
+ <text x="755" y="35" font-family="Cormorant Garamond,serif" font-size="14" font-weight="700" fill="#F0B9B0">P</text>
+ <rect x="290" y="82" width="490" height="320" rx="8" fill="#FAF6ED" stroke="#E0DDD6"/>
+ <line x1="310" y1="112" x2="760" y2="112" stroke="#E0DDD6" stroke-opacity=".5"/>
+ <line x1="310" y1="140" x2="760" y2="140" stroke="#E0DDD6" stroke-opacity=".5"/>
+ <line x1="310" y1="168" x2="760" y2="168" stroke="#E0DDD6" stroke-opacity=".5"/>
+ <line x1="310" y1="196" x2="760" y2="196" stroke="#E0DDD6" stroke-opacity=".5"/>
+ <line x1="310" y1="224" x2="760" y2="224" stroke="#E0DDD6" stroke-opacity=".5"/>
+ <line x1="310" y1="252" x2="760" y2="252" stroke="#E0DDD6" stroke-opacity=".5"/>
+ <text x="310" y="108" font-family="Lora,serif" font-size="14" font-style="italic" fill="#2C2820">It was 2:47 AM. My hands were shaking.</text>
+ <text x="310" y="136" font-family="Lora,serif" font-size="14" font-style="italic" fill="#2C2820">I had tried this fight 47 times over three days. When</text>
+ <text x="310" y="164" font-family="Lora,serif" font-size="14" font-style="italic" fill="#2C2820">the final blow landed, I didn't cheer. I just sat there</text>
+ <text x="310" y="192" font-family="Lora,serif" font-size="14" font-style="italic" fill="#2C2820">in silence, feeling something I can only describe as</text>
+ <text x="310" y="220" font-family="Lora,serif" font-size="14" font-style="italic" fill="#2C2820">genuine pride. No game has ever made me feel that way.</text>
+ <text fill="#726D63" x="310" y="248" font-family="Lora,serif" font-size="14" font-style="italic">The Waterfowl Dance will haunt me forever but I</text>
+ <text fill="#726D63" x="310" y="276" font-family="Lora,serif" font-size="14" font-style="italic">learned every frame. Every dodge roll. Every opening.</text>
+ <rect x="310" y="300" width="140" height="86" rx="5" fill="#E8E3D6" stroke="#D0C9B8"/>
+ <text fill="#656057" x="380" y="348" font-family="IBM Plex Mono,monospace" font-size="9" text-anchor="middle">screenshot.jpg</text>
+ <text fill="#6F6A60" x="310" y="396" font-family="Lora,serif" font-size="10" font-style="italic">The moment of victory</text>
+ <rect x="290" y="420" width="120" height="36" rx="7" fill="#2D4A3F" opacity=".55" stroke="#2D4A3F" stroke-opacity=".2"/>
+ <text x="322" y="442" font-family="IBM Plex Mono,monospace" font-size="11" fill="#A9D9C5">Publish</text>
+ <rect x="420" y="420" width="120" height="36" rx="7" fill="#1A1610" stroke="#C4A747" stroke-opacity=".08"/>
+ <text x="446" y="442" font-family="IBM Plex Mono,monospace" font-size="11" fill="#A8A091">Save Draft</text>
+ <rect x="550" y="420" width="120" height="36" rx="7" fill="#1A1610" stroke="#C4A747" stroke-opacity=".08"/>
+ <text x="572" y="442" font-family="IBM Plex Mono,monospace" font-size="11" fill="#A8A091">Add Media</text>
+ <text x="766" y="500" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="9" fill="#A8A091">284 words · 2 min read</text>
+ </svg>
+ </div>
+ </div></div></article><article class="k-shot"><div class="k-subh"><small>Screen 04</small><h3>The <em>Gallery</em></h3><p>A dark exhibition hall where achievements glow like pieces under a spotlight. Gold frames catch the light, rarity badges mark the most special ones, and the empty dashed slot invites you to choose carefully, not to fill it with clutter.</p><ul class="k-pl"><li>Gold Frames</li><li>Rarity Badges</li><li>Spotlight FX</li><li>Curated Slots</li></ul></div><div class="k-raw "><div class="screen-frame tilt-r">
+ <div class="frame-bar"><div class="frame-dot"></div><div class="frame-dot"></div><div class="frame-dot"></div><span class="frame-url">nocturne.app/gallery</span></div>
+ <div class="frame-screen">
+ <svg viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+ <radialGradient id="spot1" cx=".3" cy=".2" r=".7"><stop offset="0" stop-color="#C4A747" stop-opacity=".04"/><stop offset="1" stop-color="transparent"/></radialGradient>
+ <radialGradient id="spot2" cx=".7" cy=".3" r=".6"><stop offset="0" stop-color="#C4A747" stop-opacity=".03"/><stop offset="1" stop-color="transparent"/></radialGradient>
+ </defs>
+ <rect width="800" height="520" fill="#0A0806"/>
+ <rect width="800" height="520" fill="url(#spot1)"/>
+ <rect width="800" height="520" fill="url(#spot2)"/>
+ <text x="30" y="38" font-family="Cormorant Garamond,serif" font-size="26" font-weight="700" fill="#F4EFE4">My Exhibition</text>
+ <text x="30" y="56" font-family="IBM Plex Mono,monospace" font-size="9" fill="#A8A091" letter-spacing="1.5">42 ARTIFACTS ON DISPLAY</text>
+ <rect x="560" y="18" width="60" height="26" rx="5" fill="#C4A747" opacity=".08" stroke="#C4A747" stroke-opacity=".2"/>
+ <text x="575" y="35" font-family="IBM Plex Mono,monospace" font-size="9" fill="#C4A747">ALL</text>
+ <text x="636" y="35" font-family="IBM Plex Mono,monospace" font-size="9" fill="#A8A091">RARE</text>
+ <text x="690" y="35" font-family="IBM Plex Mono,monospace" font-size="9" fill="#A8A091">RECENT</text>
+ <rect x="30" y="76" width="170" height="190" rx="6" fill="#151210" stroke="#C4A747" stroke-width="1.5" stroke-opacity=".25"/>
+ <rect x="42" y="88" width="146" height="100" rx="3" fill="#2C2218"/>
+ <path transform="translate(115 137) scale(1.35)" d="M-6 6 13 -13M-12 2l10 10M-7 7l-7 7" fill="none" stroke="#C4A747" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="42" y="210" font-family="Cormorant Garamond,serif" font-size="14" font-weight="700" fill="#F4EFE4">Malenia Slayer</text>
+ <text x="42" y="226" font-family="Lora,serif" font-size="10" font-style="italic" fill="#A8A091">Elden Ring</text>
+ <text x="42" y="252" font-family="IBM Plex Mono,monospace" font-size="10" fill="#C4A747" opacity=".95">1.3% rarity</text>
+ <rect x="140" y="240" width="48" height="18" rx="4" fill="#B91C1C" opacity=".3"/>
+ <text x="150" y="252" font-family="IBM Plex Mono,monospace" font-size="8" fill="#FCA5A5">ULTRA</text>
+ <rect x="218" y="76" width="170" height="190" rx="6" fill="#151210" stroke="#C4A747" stroke-width="1.5" stroke-opacity=".25"/>
+ <rect x="230" y="88" width="146" height="100" rx="3" fill="#2C2218"/>
+ <path transform="translate(303 137) scale(1.35)" d="M-9 -13h18v8a9 9 0 0 1-18 0zM-9 -9h-5a5 5 0 0 0 5 8M9 -9h5a5 5 0 0 1-5 8M0 4v6M-7 13h14" fill="none" stroke="#C4A747" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="230" y="210" font-family="Cormorant Garamond,serif" font-size="14" font-weight="700" fill="#F4EFE4">Platinum Trophy</text>
+ <text x="230" y="226" font-family="Lora,serif" font-size="10" font-style="italic" fill="#A8A091">God of War Ragnarök</text>
+ <text x="230" y="252" font-family="IBM Plex Mono,monospace" font-size="10" fill="#C4A747" opacity=".95">0.8% rarity</text>
+ <rect x="328" y="240" width="48" height="18" rx="4" fill="#B91C1C" opacity=".3"/>
+ <text x="338" y="252" font-family="IBM Plex Mono,monospace" font-size="8" fill="#FCA5A5">ULTRA</text>
+ <rect x="406" y="76" width="170" height="190" rx="6" fill="#151210" stroke="#C4A747" stroke-width="1.5" stroke-opacity=".25"/>
+ <rect x="418" y="88" width="146" height="100" rx="3" fill="#2C2218"/>
+ <path transform="translate(491 137) scale(1.35)" d="M0 -14 4 -4 14 -4 6 3 9 13 0 7 -9 13 -6 3 -14 -4 -4 -4z" fill="none" stroke="#C4A747" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="418" y="210" font-family="Cormorant Garamond,serif" font-size="14" font-weight="700" fill="#F4EFE4">100% Completion</text>
+ <text x="418" y="226" font-family="Lora,serif" font-size="10" font-style="italic" fill="#A8A091">Hades</text>
+ <text x="418" y="252" font-family="IBM Plex Mono,monospace" font-size="10" fill="#C4A747" opacity=".95">2.1% rarity</text>
+ <rect x="594" y="76" width="170" height="190" rx="6" fill="#151210" stroke="#C4A747" stroke-width="1.5" stroke-opacity=".25"/>
+ <rect x="606" y="88" width="146" height="100" rx="3" fill="#2C2218"/>
+ <path transform="translate(679 137) scale(1.35)" d="M-16 12 -4 -10 3 2 7 -4 16 12zM-4 -10v-6l7 3-7 3" fill="none" stroke="#C4A747" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="606" y="210" font-family="Cormorant Garamond,serif" font-size="14" font-weight="700" fill="#F4EFE4">Summit Clear</text>
+ <text x="606" y="226" font-family="Lora,serif" font-size="10" font-style="italic" fill="#A8A091">Celeste</text>
+ <text x="606" y="252" font-family="IBM Plex Mono,monospace" font-size="10" fill="#C4A747" opacity=".95">3.2% rarity</text>
+ <rect x="30" y="286" width="170" height="190" rx="6" fill="#151210" stroke="#C4A747" stroke-width="1.5" stroke-opacity=".25"/>
+ <rect x="42" y="298" width="146" height="100" rx="3" fill="#2C2218"/>
+ <path transform="translate(115 347) scale(1.35)" d="M0 -10a12 12 0 1 0 .1 0M0 -4v6l5 3M-3 -15h6" fill="none" stroke="#C4A747" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="42" y="420" font-family="Cormorant Garamond,serif" font-size="14" font-weight="700" fill="#F4EFE4">Speedrunner</text>
+ <text x="42" y="436" font-family="Lora,serif" font-size="10" font-style="italic" fill="#A8A091">Hollow Knight</text>
+ <text x="42" y="462" font-family="IBM Plex Mono,monospace" font-size="10" fill="#C4A747" opacity=".95">0.5% rarity</text>
+ <rect x="140" y="450" width="48" height="18" rx="4" fill="#B91C1C" opacity=".3"/>
+ <text x="150" y="462" font-family="IBM Plex Mono,monospace" font-size="8" fill="#FCA5A5">ULTRA</text>
+ <rect x="218" y="286" width="170" height="190" rx="6" fill="#151210" stroke="#C4A747" stroke-width="1.5" stroke-opacity=".25"/>
+ <rect x="230" y="298" width="146" height="100" rx="3" fill="#2C2218"/>
+ <path transform="translate(303 347) scale(1.35)" d="M0 -14 12 -9v8c0 8-6 12-12 15-6-3-12-7-12-15v-8zM-5 0l4 4 7-8" fill="none" stroke="#C4A747" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="230" y="420" font-family="Cormorant Garamond,serif" font-size="14" font-weight="700" fill="#F4EFE4">No Death Run</text>
+ <text x="230" y="436" font-family="Lora,serif" font-size="10" font-style="italic" fill="#A8A091">Dark Souls III</text>
+ <text x="230" y="462" font-family="IBM Plex Mono,monospace" font-size="10" fill="#C4A747" opacity=".95">0.3% rarity</text>
+ <rect x="328" y="450" width="48" height="18" rx="4" fill="#B91C1C" opacity=".3"/>
+ <text x="338" y="462" font-family="IBM Plex Mono,monospace" font-size="8" fill="#FCA5A5">ULTRA</text>
+ <rect x="406" y="286" width="170" height="190" rx="6" fill="#151210" stroke="#C4A747" stroke-width="1.5" stroke-opacity=".25"/>
+ <rect x="418" y="298" width="146" height="100" rx="3" fill="#2C2218"/>
+ <path transform="translate(491 347) scale(1.35)" d="M0 -8c-4-4-9-4-14-3v19c5-1 10-1 14 3 4-4 9-4 14-3v-19c-5-1-10-1-14 3zM0 -8v19" fill="none" stroke="#C4A747" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="418" y="420" font-family="Cormorant Garamond,serif" font-size="14" font-weight="700" fill="#F4EFE4">Lore Master</text>
+ <text x="418" y="436" font-family="Lora,serif" font-size="10" font-style="italic" fill="#A8A091">Disco Elysium</text>
+ <text x="418" y="462" font-family="IBM Plex Mono,monospace" font-size="10" fill="#C4A747" opacity=".95">1.7% rarity</text>
+ <rect x="594" y="286" width="170" height="190" rx="6" fill="none" stroke="#7A7366" stroke-width="2" stroke-dasharray="8 5" stroke-opacity=".2"/>
+ <text x="679" y="380" font-family="IBM Plex Mono,monospace" font-size="28" fill="#A8A091" text-anchor="middle">+</text>
+ <text x="679" y="400" font-family="IBM Plex Mono,monospace" font-size="10" fill="#A8A091" text-anchor="middle">Add Artifact</text>
+ </svg>
+ </div>
+ </div></div></article><article class="k-shot"><div class="k-subh"><small>Featured Screen</small><h3>The Archive in <em>full detail</em></h3><p>The Archive turns your game library into a bookshelf. Leather spines have colored mood dots, shelves are sorted by type, and a stats bar shows your collection in a warm way instead of cold numbers.</p></div><div class="k-raw "><div class="mockup-float">
+ <div class="mockup-topbar">
+ <div class="mockup-dot"></div>
+ <div class="mockup-dot"></div>
+ <div class="mockup-dot"></div>
+ </div>
+ <svg viewBox="0 0 560 380" xmlns="http://www.w3.org/2000/svg">
+ <rect width="560" height="380" fill="#0E0B07"/>
+ <rect x="0" y="0" width="140" height="380" fill="#141210" stroke="#2C2820" stroke-width="1"/>
+ <rect x="16" y="20" width="108" height="14" rx="3" fill="#C4A747" opacity=".15"/>
+ <rect x="16" y="48" width="80" height="10" rx="2" fill="#2C2820"/>
+ <rect x="16" y="66" width="92" height="10" rx="2" fill="#2C2820"/>
+ <rect x="16" y="84" width="72" height="10" rx="2" fill="#C4A747" opacity=".12"/>
+ <rect x="16" y="102" width="88" height="10" rx="2" fill="#2C2820"/>
+ <rect x="16" y="120" width="68" height="10" rx="2" fill="#2C2820"/>
+ <line x1="16" y1="148" x2="124" y2="148" stroke="#2C2820" stroke-width="1"/>
+ <rect x="16" y="164" width="60" height="8" rx="2" fill="#2C2820"/>
+ <rect x="16" y="182" width="108" height="32" rx="4" fill="#1A1512"/>
+ <rect x="16" y="222" width="108" height="32" rx="4" fill="#1A1512"/>
+ <rect x="16" y="330" width="108" height="36" rx="4" fill="#C4A747" opacity=".06"/>
+ <text x="160" y="36" font-family="Cormorant Garamond,serif" font-size="20" font-weight="700" fill="#F4EFE4">My Archive</text>
+ <rect x="440" y="18" width="100" height="28" rx="6" fill="#C4A747" opacity=".06" stroke="#C4A747" stroke-width="1" stroke-opacity=".15"/>
+ <text fill="#C4A747" x="465" y="36" font-family="IBM Plex Mono,monospace" font-size="9">+ Collection</text>
+ <text fill="#837D71" x="160" y="68" font-family="IBM Plex Mono,monospace" font-size="8" letter-spacing="1.5">FAVORITES</text>
+ <rect x="156" y="76" width="388" height="2" fill="#C4A747" opacity=".2"/>
+ <rect x="160" y="82" width="36" height="70" rx="3" fill="#1A1512" stroke="#C4A747" stroke-width=".8" stroke-opacity=".2"/>
+ <rect x="202" y="82" width="36" height="70" rx="3" fill="#1A1512" stroke="#C4A747" stroke-width=".8" stroke-opacity=".2"/>
+ <rect x="244" y="82" width="36" height="70" rx="3" fill="#1A1512" stroke="#C4A747" stroke-width=".8" stroke-opacity=".2"/>
+ <rect x="286" y="82" width="36" height="70" rx="3" fill="#1A1512" stroke="#C4A747" stroke-width=".8" stroke-opacity=".2"/>
+ <rect x="328" y="82" width="36" height="70" rx="3" fill="#1A1512" stroke="#C4A747" stroke-width=".8" stroke-opacity=".2"/>
+ <rect x="370" y="82" width="36" height="70" rx="3" fill="#1A1512" stroke="#C4A747" stroke-width=".8" stroke-opacity=".2"/>
+ <rect x="412" y="82" width="36" height="70" rx="3" fill="#1A1512" stroke="#C4A747" stroke-width=".8" stroke-opacity=".2"/>
+ <rect x="454" y="82" width="36" height="70" rx="3" fill="#1A1512" stroke="#C4A747" stroke-width=".8" stroke-opacity=".2"/>
+ <rect x="496" y="82" width="36" height="70" rx="3" fill="#1A1512" stroke="#C4A747" stroke-width=".8" stroke-opacity=".2"/>
+ <circle cx="178" cy="144" r="3" fill="#B91C1C" opacity=".5"/>
+ <circle cx="220" cy="144" r="3" fill="#0E7490" opacity=".5"/>
+ <circle cx="262" cy="144" r="3" fill="#D97706" opacity=".5"/>
+ <circle cx="304" cy="144" r="3" fill="#4338CA" opacity=".5"/>
+ <circle cx="346" cy="144" r="3" fill="#92400E" opacity=".5"/>
+ <circle cx="388" cy="144" r="3" fill="#B91C1C" opacity=".5"/>
+ <circle cx="430" cy="144" r="3" fill="#D97706" opacity=".5"/>
+ <circle cx="472" cy="144" r="3" fill="#0E7490" opacity=".5"/>
+ <circle cx="514" cy="144" r="3" fill="#4338CA" opacity=".5"/>
+ <rect x="156" y="156" width="388" height="4" rx="1" fill="#2C2820"/>
+ <text fill="#837D71" x="160" y="178" font-family="IBM Plex Mono,monospace" font-size="8" letter-spacing="1.5">NARRATIVES</text>
+ <rect x="156" y="186" width="388" height="2" fill="#C4A747" opacity=".2"/>
+ <rect x="160" y="192" width="36" height="70" rx="3" fill="#1A1512" stroke="#C4A747" stroke-width=".8" stroke-opacity=".2"/>
+ <rect x="202" y="192" width="36" height="70" rx="3" fill="#1A1512" stroke="#C4A747" stroke-width=".8" stroke-opacity=".2"/>
+ <rect x="244" y="192" width="36" height="70" rx="3" fill="#1A1512" stroke="#C4A747" stroke-width=".8" stroke-opacity=".2"/>
+ <rect x="286" y="192" width="36" height="70" rx="3" fill="#1A1512" stroke="#C4A747" stroke-width=".8" stroke-opacity=".2"/>
+ <rect x="328" y="192" width="36" height="70" rx="3" fill="#1A1512" stroke="#C4A747" stroke-width=".8" stroke-opacity=".2"/>
+ <rect x="370" y="192" width="36" height="70" rx="3" fill="#1A1512" stroke="#C4A747" stroke-width=".8" stroke-opacity=".2"/>
+ <circle cx="178" cy="254" r="3" fill="#D97706" opacity=".5"/>
+ <circle cx="220" cy="254" r="3" fill="#B91C1C" opacity=".5"/>
+ <circle cx="262" cy="254" r="3" fill="#0E7490" opacity=".5"/>
+ <circle cx="304" cy="254" r="3" fill="#92400E" opacity=".5"/>
+ <circle cx="346" cy="254" r="3" fill="#4338CA" opacity=".5"/>
+ <circle cx="388" cy="254" r="3" fill="#D97706" opacity=".5"/>
+ <rect x="156" y="266" width="388" height="4" rx="1" fill="#2C2820"/>
+ <rect x="156" y="290" width="388" height="76" rx="6" fill="#141210" stroke="#C4A747" stroke-width=".5" stroke-opacity=".1"/>
+ <text fill="#868074" x="172" y="310" font-family="IBM Plex Mono,monospace" font-size="8" letter-spacing="1">TOTAL GAMES</text>
+ <text x="172" y="328" font-family="Cormorant Garamond,serif" font-size="20" font-weight="700" fill="#F4EFE4">247</text>
+ <line x1="280" y1="298" x2="280" y2="358" stroke="#2C2820" stroke-width="1"/>
+ <text fill="#868074" x="296" y="310" font-family="IBM Plex Mono,monospace" font-size="8" letter-spacing="1">HOURS CHERISHED</text>
+ <text x="296" y="328" font-family="Cormorant Garamond,serif" font-size="20" font-weight="700" fill="#F4EFE4">4,182</text>
+ <line x1="400" y1="298" x2="400" y2="358" stroke="#2C2820" stroke-width="1"/>
+ <text fill="#868074" x="416" y="310" font-family="IBM Plex Mono,monospace" font-size="8" letter-spacing="1">JOURNAL ENTRIES</text>
+ <text x="416" y="328" font-family="Cormorant Garamond,serif" font-size="20" font-weight="700" fill="#F4EFE4">24</text>
+ </svg>
+ </div></div></article><div class="k-raw k-trio"><div class="mockup-grid">
+ <!-- Card 1: Archive -->
+ <div class="mockup-card">
+ <div class="mockup-topbar">
+ <div class="mockup-dot"></div>
+ <div class="mockup-dot"></div>
+ <div class="mockup-dot"></div>
+ </div>
+ <div class="mockup-screen">
+ <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+ <rect width="400" height="300" fill="#0E0B07"/>
+ <rect x="0" y="0" width="100" height="300" fill="#141210"/>
+ <rect x="12" y="16" width="76" height="10" rx="2" fill="#C4A747" opacity=".2"/>
+ <rect x="12" y="34" width="60" height="7" rx="2" fill="#2C2820"/>
+ <rect x="12" y="47" width="68" height="7" rx="2" fill="#2C2820"/>
+ <rect x="12" y="60" width="52" height="7" rx="2" fill="#C4A747" opacity=".12"/>
+ <rect x="12" y="73" width="64" height="7" rx="2" fill="#2C2820"/>
+ <text x="116" y="28" font-family="Cormorant Garamond,serif" font-size="14" font-weight="700" fill="#F4EFE4">My Archive</text>
+ <text fill="#837D71" x="116" y="44" font-family="IBM Plex Mono,monospace" font-size="6" letter-spacing="1">FAVORITES</text>
+ <rect x="112" y="50" width="276" height="1.5" fill="#C4A747" opacity=".2"/>
+ <rect x="116" y="58" width="26" height="50" rx="2" fill="#1A1512" stroke="#C4A747" stroke-width=".5" stroke-opacity=".2"/>
+ <rect x="148" y="58" width="26" height="50" rx="2" fill="#1A1512" stroke="#C4A747" stroke-width=".5" stroke-opacity=".2"/>
+ <rect x="180" y="58" width="26" height="50" rx="2" fill="#1A1512" stroke="#C4A747" stroke-width=".5" stroke-opacity=".2"/>
+ <rect x="212" y="58" width="26" height="50" rx="2" fill="#1A1512" stroke="#C4A747" stroke-width=".5" stroke-opacity=".2"/>
+ <rect x="244" y="58" width="26" height="50" rx="2" fill="#1A1512" stroke="#C4A747" stroke-width=".5" stroke-opacity=".2"/>
+ <rect x="276" y="58" width="26" height="50" rx="2" fill="#1A1512" stroke="#C4A747" stroke-width=".5" stroke-opacity=".2"/>
+ <rect x="308" y="58" width="26" height="50" rx="2" fill="#1A1512" stroke="#C4A747" stroke-width=".5" stroke-opacity=".2"/>
+ <rect x="340" y="58" width="26" height="50" rx="2" fill="#1A1512" stroke="#C4A747" stroke-width=".5" stroke-opacity=".2"/>
+ <circle cx="129" cy="102" r="2" fill="#B91C1C" opacity=".5"/>
+ <circle cx="161" cy="102" r="2" fill="#0E7490" opacity=".5"/>
+ <circle cx="193" cy="102" r="2" fill="#D97706" opacity=".5"/>
+ <circle cx="225" cy="102" r="2" fill="#4338CA" opacity=".5"/>
+ <circle cx="257" cy="102" r="2" fill="#92400E" opacity=".5"/>
+ <circle cx="289" cy="102" r="2" fill="#B91C1C" opacity=".5"/>
+ <circle cx="321" cy="102" r="2" fill="#D97706" opacity=".5"/>
+ <circle cx="353" cy="102" r="2" fill="#0E7490" opacity=".5"/>
+ <rect x="112" y="112" width="276" height="3" rx="1" fill="#2C2820"/>
+ <text fill="#837D71" x="116" y="130" font-family="IBM Plex Mono,monospace" font-size="6" letter-spacing="1">NARRATIVES</text>
+ <rect x="112" y="136" width="276" height="1.5" fill="#C4A747" opacity=".2"/>
+ <rect x="116" y="143" width="26" height="50" rx="2" fill="#1A1512" stroke="#C4A747" stroke-width=".5" stroke-opacity=".2"/>
+ <rect x="148" y="143" width="26" height="50" rx="2" fill="#1A1512" stroke="#C4A747" stroke-width=".5" stroke-opacity=".2"/>
+ <rect x="180" y="143" width="26" height="50" rx="2" fill="#1A1512" stroke="#C4A747" stroke-width=".5" stroke-opacity=".2"/>
+ <rect x="212" y="143" width="26" height="50" rx="2" fill="#1A1512" stroke="#C4A747" stroke-width=".5" stroke-opacity=".2"/>
+ <rect x="244" y="143" width="26" height="50" rx="2" fill="#1A1512" stroke="#C4A747" stroke-width=".5" stroke-opacity=".2"/>
+ <rect x="112" y="200" width="276" height="3" rx="1" fill="#2C2820"/>
+ <rect x="112" y="216" width="276" height="56" rx="4" fill="#141210" stroke="#C4A747" stroke-width=".5" stroke-opacity=".1"/>
+ <text fill="#868074" x="124" y="234" font-family="IBM Plex Mono,monospace" font-size="6" letter-spacing="1">TOTAL GAMES</text>
+ <text x="124" y="252" font-family="Cormorant Garamond,serif" font-size="14" font-weight="700" fill="#F4EFE4">247</text>
+ <text fill="#868074" x="236" y="234" font-family="IBM Plex Mono,monospace" font-size="6" letter-spacing="1">HOURS CHERISHED</text>
+ <text x="236" y="252" font-family="Cormorant Garamond,serif" font-size="14" font-weight="700" fill="#F4EFE4">4,182</text>
+ </svg>
+ </div>
+ <div class="mockup-label">
+ <span class="mockup-label-name">The Archive</span>
+ <span class="mockup-label-num">01</span>
+ </div>
+ </div>
+
+ <!-- Card 2: Chronicle (Center/Featured) -->
+ <div class="mockup-card">
+ <div class="mockup-topbar">
+ <div class="mockup-dot"></div>
+ <div class="mockup-dot"></div>
+ <div class="mockup-dot"></div>
+ </div>
+ <div class="mockup-screen">
+ <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+ <rect width="400" height="300" fill="#FAF6ED"/>
+ <!-- Timeline sidebar -->
+ <rect x="0" y="0" width="120" height="300" fill="#F0EDE3"/>
+ <text x="16" y="24" font-family="Cormorant Garamond,serif" font-size="12" font-weight="700" fill="#2C2820">Chronicle</text>
+ <text fill="#6D665B" x="16" y="38" font-family="IBM Plex Mono,monospace" font-size="6" letter-spacing="1">24 ENTRIES</text>
+ <line x1="28" y1="54" x2="28" y2="280" stroke="#C4A747" stroke-width="1" opacity=".3"/>
+ <circle cx="28" cy="64" r="5" fill="#C4A747" opacity=".8"/>
+ <rect x="40" y="58" width="68" height="12" rx="2" fill="#C4A747" opacity=".12"/>
+ <circle cx="28" cy="94" r="4" fill="#C4A747" opacity=".3"/>
+ <rect x="40" y="88" width="60" height="12" rx="2" fill="#E8E3D6"/>
+ <circle cx="28" cy="124" r="4" fill="#C4A747" opacity=".3"/>
+ <rect x="40" y="118" width="56" height="12" rx="2" fill="#E8E3D6"/>
+ <circle cx="28" cy="154" r="4" fill="#C4A747" opacity=".3"/>
+ <rect x="40" y="148" width="64" height="12" rx="2" fill="#E8E3D6"/>
+ <!-- Header -->
+ <rect x="136" y="12" width="100" height="14" rx="2" fill="#E8E3D6"/>
+ <text fill="#666156" x="142" y="23" font-family="IBM Plex Mono,monospace" font-size="7">ELDEN RING · MAR 2024</text>
+ <!-- Journal body -->
+ <rect x="136" y="38" width="248" height="200" rx="4" fill="#fff" stroke="#E0DDD6" stroke-width="1"/>
+ <text x="150" y="60" font-family="Lora,serif" font-size="9" font-style="italic" fill="#2C2820">It was 2:47 AM. My hands were</text>
+ <text x="150" y="76" font-family="Lora,serif" font-size="9" font-style="italic" fill="#2C2820">shaking. I had tried this fight 47</text>
+ <text x="150" y="92" font-family="Lora,serif" font-size="9" font-style="italic" fill="#2C2820">times over three days. When the</text>
+ <text x="150" y="108" font-family="Lora,serif" font-size="9" font-style="italic" fill="#2C2820">final blow landed, I didn't cheer.</text>
+ <text x="150" y="124" font-family="Lora,serif" font-size="9" font-style="italic" fill="#2C2820">I just sat there in silence, feeling</text>
+ <text x="150" y="140" font-family="Lora,serif" font-size="9" font-style="italic" fill="#2C2820">something I can only describe as</text>
+ <text x="150" y="156" font-family="Lora,serif" font-size="9" font-style="italic" fill="#2C2820">genuine pride...</text>
+ <!-- Image placeholder -->
+ <rect x="150" y="172" width="80" height="50" rx="3" fill="#E8E3D6" stroke="#D0C9B8" stroke-width="1"/>
+ <text fill="#666157" x="166" y="200" font-family="IBM Plex Mono,monospace" font-size="6">screenshot</text>
+ <!-- Buttons -->
+ <rect x="136" y="252" width="72" height="24" rx="5" fill="#2D4A3F" opacity=".1" stroke="#2D4A3F" stroke-width=".8" stroke-opacity=".2"/>
+ <text fill="#2D4A3F" x="154" y="268" font-family="IBM Plex Mono,monospace" font-size="7">Publish</text>
+ <rect x="216" y="252" width="72" height="24" rx="5" fill="#F5F3EE" stroke="#E0DDD6" stroke-width=".8"/>
+ <text fill="#716B5F" x="228" y="268" font-family="IBM Plex Mono,monospace" font-size="7">Save Draft</text>
+ </svg>
+ </div>
+ <div class="mockup-label">
+ <span class="mockup-label-name">The Chronicle</span>
+ <span class="mockup-label-num">02</span>
+ </div>
+ </div>
+
+ <!-- Card 3: Gallery -->
+ <div class="mockup-card">
+ <div class="mockup-topbar">
+ <div class="mockup-dot"></div>
+ <div class="mockup-dot"></div>
+ <div class="mockup-dot"></div>
+ </div>
+ <div class="mockup-screen">
+ <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+ <rect width="400" height="300" fill="#1A1A1A"/>
+ <text x="20" y="28" font-family="Cormorant Garamond,serif" font-size="13" font-weight="700" fill="#F4EFE4">My Exhibition</text>
+ <text fill="#8B857A" x="20" y="42" font-family="IBM Plex Mono,monospace" font-size="6" letter-spacing="1">42 ARTIFACTS</text>
+ <!-- Row 1 -->
+ <rect x="20" y="56" width="84" height="100" rx="3" fill="#2C2820" stroke="#C4A747" stroke-width="1" stroke-opacity=".25"/>
+ <rect x="28" y="64" width="68" height="48" rx="2" fill="#3A3630"/>
+ <text x="28" y="128" font-family="Cormorant Garamond,serif" font-size="8" fill="#F4EFE4">Malenia Slayer</text>
+ <text fill="#C4A747" x="28" y="140" font-family="IBM Plex Mono,monospace" font-size="6">1.3% rarity</text>
+ <rect x="114" y="56" width="84" height="100" rx="3" fill="#2C2820" stroke="#C4A747" stroke-width="1" stroke-opacity=".25"/>
+ <rect x="122" y="64" width="68" height="48" rx="2" fill="#3A3630"/>
+ <text x="122" y="128" font-family="Cormorant Garamond,serif" font-size="8" fill="#F4EFE4">Platinum GOW</text>
+ <text fill="#C4A747" x="122" y="140" font-family="IBM Plex Mono,monospace" font-size="6">0.8% rarity</text>
+ <rect x="208" y="56" width="84" height="100" rx="3" fill="#2C2820" stroke="#C4A747" stroke-width="1" stroke-opacity=".25"/>
+ <rect x="216" y="64" width="68" height="48" rx="2" fill="#3A3630"/>
+ <text x="216" y="128" font-family="Cormorant Garamond,serif" font-size="8" fill="#F4EFE4">Hades 100%</text>
+ <text fill="#C4A747" x="216" y="140" font-family="IBM Plex Mono,monospace" font-size="6">2.1% rarity</text>
+ <rect x="302" y="56" width="84" height="100" rx="3" fill="#2C2820" stroke="#C4A747" stroke-width="1" stroke-opacity=".25"/>
+ <rect x="310" y="64" width="68" height="48" rx="2" fill="#3A3630"/>
+ <text x="310" y="128" font-family="Cormorant Garamond,serif" font-size="8" fill="#F4EFE4">Celeste Clear</text>
+ <text fill="#C4A747" x="310" y="140" font-family="IBM Plex Mono,monospace" font-size="6">3.2% rarity</text>
+ <!-- Row 2 -->
+ <rect x="20" y="170" width="84" height="100" rx="3" fill="#2C2820" stroke="#C4A747" stroke-width="1" stroke-opacity=".25"/>
+ <rect x="28" y="178" width="68" height="48" rx="2" fill="#3A3630"/>
+ <text x="28" y="242" font-family="Cormorant Garamond,serif" font-size="8" fill="#F4EFE4">Speedrunner</text>
+ <text fill="#C4A747" x="28" y="254" font-family="IBM Plex Mono,monospace" font-size="6">0.5% rarity</text>
+ <rect x="114" y="170" width="84" height="100" rx="3" fill="#2C2820" stroke="#C4A747" stroke-width="1" stroke-opacity=".25"/>
+ <rect x="122" y="178" width="68" height="48" rx="2" fill="#3A3630"/>
+ <text x="122" y="242" font-family="Cormorant Garamond,serif" font-size="8" fill="#F4EFE4">No Death Run</text>
+ <text fill="#C4A747" x="122" y="254" font-family="IBM Plex Mono,monospace" font-size="6">0.3% rarity</text>
+ <rect x="208" y="170" width="84" height="100" rx="3" fill="#2C2820" stroke="#C4A747" stroke-width="1" stroke-opacity=".25"/>
+ <rect x="216" y="178" width="68" height="48" rx="2" fill="#3A3630"/>
+ <text x="216" y="242" font-family="Cormorant Garamond,serif" font-size="8" fill="#F4EFE4">Lore Master</text>
+ <text fill="#C4A747" x="216" y="254" font-family="IBM Plex Mono,monospace" font-size="6">1.7% rarity</text>
+ <!-- Empty slot -->
+ <rect x="302" y="170" width="84" height="100" rx="3" fill="none" stroke="#3A3630" stroke-width="1.5" stroke-dasharray="4 3"/>
+ <text x="334" y="224" font-family="IBM Plex Mono,monospace" font-size="16" fill="#3A3630">+</text>
+ </svg>
+ </div>
+ <div class="mockup-label">
+ <span class="mockup-label-name">The Gallery</span>
+ <span class="mockup-label-num">03</span>
+ </div>
+ </div>
+ </div></div>
+ </div>
+</section>
+
+<section class="k-sec k-warm" id="more">
+ <div class="k-wrap">
+<header class="k-head k-r"><p class="k-hand">What could come next</p><h2>Ideas for <em>later</em></h2></header><div class="k-cards k-c3"><article class="k-r"><span class="k-ico" aria-hidden="true">🔒</span><h3>The Vault</h3><p>A private, locked space for your best gaming moments. Screenshots, clips, and notes sit behind a decorative vault door.</p></article><article class="k-r"><span class="k-ico" aria-hidden="true">⚖️</span><h3>The Exchange</h3><p>Trade digital collectibles using an old-style trade book. Players send offers to each other, confirm with a wax seal, and see the full trade history.</p></article><article class="k-r"><span class="k-ico" aria-hidden="true">🕯️</span><h3>The Fellowship</h3><p>Find collectors who like the same things as you, not the same stats. Join themed groups and follow curators, not rivals.</p></article></div>
+ </div>
+</section>
+
+<section class="k-sec " id="edge-cases">
+ <div class="k-wrap">
+<header class="k-head k-r"><p class="k-hand">Edge Cases</p><h2>When the <em>unexpected</em> happens</h2><p class=k-sub>A premium app cannot show plain error messages. These screens keep Nocturne's style even when things go wrong, so the museum idea stays alive.</p></header><div class="k-raw k-edge"><div class="problem-card" style="text-align:center;">
+ <div style="font-size:2.5rem;margin-bottom:16px;">📚</div>
+ <p class="problem-quote" style="font-size:18px;">"Your archive is empty"</p>
+ <p class="problem-explain">Link your Steam, PlayStation, or Xbox account to bring in your collection. Every game becomes something worth keeping.</p>
+ <div style="margin-top:16px;padding:10px 20px;background:rgba(196,167,71,.1);border:1px solid rgba(196,167,71,.2);border-radius:10px;font-family:var(--mono);font-size:12px;color:var(--gold);display:inline-block;">Connect Library →</div>
+ </div><div class="problem-card" style="text-align:center;">
+ <div style="font-size:2.5rem;margin-bottom:16px;">🔍</div>
+ <p class="problem-quote" style="font-size:18px;">"No artifacts match"</p>
+ <p class="problem-explain">Your search found no games. Try a different title, or browse your shelves by genre, mood, or era.</p>
+ <div style="display:flex;gap:8px;justify-content:center;margin-top:16px;">
+ <span style="padding:8px 14px;background:rgba(196,167,71,.1);border:1px solid rgba(196,167,71,.2);border-radius:8px;font-family:var(--mono);font-size:12px;color:var(--gold);">Browse Genres</span>
+ <span style="padding:8px 14px;background:rgba(196,167,71,.1);border:1px solid rgba(196,167,71,.2);border-radius:8px;font-family:var(--mono);font-size:12px;color:var(--gold);">By Mood</span>
+ </div>
+ </div><div class="problem-card" style="text-align:center;">
+ <div style="font-size:2.5rem;margin-bottom:16px;">📡</div>
+ <p class="problem-quote" style="font-size:18px;">"The archive is offline"</p>
+ <p class="problem-explain">Your saved collection (247 games, 24 journal entries) is still here to browse. Syncing will start again when you are back online.</p>
+ <div style="margin-top:12px;font-family:var(--mono);font-size:12px;color:#A8A091;">Last synced: 18 min ago</div>
+ </div><div class="problem-card" style="text-align:center;">
+ <div style="height:60px;background:linear-gradient(90deg,rgba(196,167,71,.04) 25%,rgba(196,167,71,.08) 50%,rgba(196,167,71,.04) 75%);background-size:200% 100%;border-radius:8px;margin-bottom:12px;animation:shimmer 1.5s infinite;"></div>
+ <div style="height:10px;width:60%;background:linear-gradient(90deg,rgba(196,167,71,.04) 25%,rgba(196,167,71,.08) 50%,rgba(196,167,71,.04) 75%);background-size:200% 100%;border-radius:4px;margin:0 auto 8px;animation:shimmer 1.5s infinite;"></div>
+ <div style="height:8px;width:40%;background:linear-gradient(90deg,rgba(196,167,71,.04) 25%,rgba(196,167,71,.08) 50%,rgba(196,167,71,.04) 75%);background-size:200% 100%;border-radius:4px;margin:0 auto;animation:shimmer 1.5s infinite;"></div>
+ <p class="problem-explain" style="margin-top:12px;">Loading skeleton</p>
+ </div></div>
+ </div>
+</section>
+
+<section class="k-sec k-tint" id="results">
+ <div class="k-wrap">
+<header class="k-head k-r"><p class="k-hand">Design Review &amp; Scope</p><h2>Design review <em>snapshot</em></h2><p class=k-sub>Nocturne is a concept project. These figures describe the screens and self-directed design review, not participant testing results.</p></header><dl class="k-stats k-r"><div><dt>Task scenarios reviewed<small>Self-directed walkthrough</small></dt><dd>5</dd></div><div><dt>Lo-fi wireframes<small>Core journeys</small></dt><dd>4</dd></div><div><dt>Featured UI screens<small>Detailed concepts</small></dt><dd>4</dd></div><div><dt>Empty and error states<small>Designed fallback cases</small></dt><dd>4</dd></div></dl><div class="k-two k-r"><div><h3>Evaluation Approach</h3><p>I reviewed five task scenarios using Nielsen's usability heuristics. This was a self-directed walkthrough, not a usability study with recruited participants:</p><p>The review focused on finding games, writing entries, curating artifacts, and navigating between core sections. No participant timings or satisfaction scores were measured.</p><p class="k-measure"><strong>What I’d measure:</strong> Time to find a game, journal entry completion, and achievement gallery creation.</p></div><ol class="k-notes"><li>Find a specific game in the Archive and read its collector's notes</li><li>Write a Chronicle journal entry linked to a game</li><li>Curate 3 achievements into a Gallery display</li><li>Find another collector with similar taste</li><li>Go from Archive to Chronicle to Gallery without using search</li></ol></div>
+ </div>
+</section>
+
+<section class="k-sec " id="reflections">
+ <div class="k-wrap">
+<header class="k-head k-r"><p class="k-hand">Reflections</p><h2>What I'd do <em>differently</em></h2><p class=k-sub>Honest notes on my choices, and what I would change with more time, a team, or real game data.</p></header><div class="k-refl"><article class="k-r"><small>Reflection 01</small><h3>The style might scare off casual gamers</h3><p>Nocturne's rich look (gold, old paper, serif fonts) is on purpose for serious fans. But it may push away casual players. With more time, I would design a lighter, friendlier theme and let users pick.</p></article><article class="k-r"><small>Reflection 02</small><h3>Mobile came second</h3><p>Nocturne is made for desktop first, because people browse their game library on the same device they play on. But people also browse on their phones during commutes, and that matters. The current layout fits small screens but does not feel made for mobile. I would build a separate mobile design.</p></article><article class="k-r"><small>Reflection 03</small><h3>The Chronicle needs a guide for new users</h3><p>The journal feature is strong, but a blank page can feel scary without a starting point. With more time, I would add prompts like "What moment from this game will you remember in 10 years?" They give users a push without limiting their ideas.</p></article><article class="k-r"><small>Reflection 04</small><h3>Real game data changes everything</h3><p>The game titles are real, but all player data here is made up. Real Steam or PlayStation data would bring problems I have not designed for: games with no cover art, achievements with broken images, and very large game libraries that need smooth scrolling. The shelf idea may not work for more than about 300 games without splitting into pages.</p></article></div>
+ </div>
+</section>
+
+<section class="k-next" aria-label="Next project">
+ <div class="k-wrap">
+  <div class="k-next-t k-r"><p class="k-hand">Next project</p><h2><a href="meridian-portfolio.html">Meridian<span class="k-go"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></span></a></h2><p class="k-sub">A project dashboard that shows managers what needs attention first.</p><p class="k-all"><a href="index.html#work">All projects</a></p></div>
+  <div class="k-cover"><div class="case-mockup cm-meridian" role="img" aria-label="Meridian screens: dashboard overview, task board, timeline and AI suggestions on desktop, and the mobile home screen"><span class="scene" aria-hidden="true" data-scene><span class="dev web m-web"><span class="reel r4"><img src="images/meridian-board-1518.webp" srcset="images/meridian-board-607.webp 607w, images/meridian-board-759.webp 759w, images/meridian-board-911.webp 911w, images/meridian-board-1214.webp 1214w, images/meridian-board-1518.webp 1518w" sizes="auto, 607px" width="2360" height="1480" alt="" loading="lazy" decoding="async"><img src="images/meridian-timeline-1518.webp" srcset="images/meridian-timeline-607.webp 607w, images/meridian-timeline-759.webp 759w, images/meridian-timeline-911.webp 911w, images/meridian-timeline-1214.webp 1214w, images/meridian-timeline-1518.webp 1518w" sizes="auto, 607px" width="2360" height="1480" alt="" loading="lazy" decoding="async"><img src="images/meridian-ai-1518.webp" srcset="images/meridian-ai-607.webp 607w, images/meridian-ai-759.webp 759w, images/meridian-ai-911.webp 911w, images/meridian-ai-1214.webp 1214w, images/meridian-ai-1518.webp 1518w" sizes="auto, 607px" width="2360" height="1480" alt="" loading="lazy" decoding="async"><img src="images/meridian-overview-1518.webp" srcset="images/meridian-overview-607.webp 607w, images/meridian-overview-759.webp 759w, images/meridian-overview-911.webp 911w, images/meridian-overview-1214.webp 1214w, images/meridian-overview-1518.webp 1518w" sizes="auto, 607px" width="2360" height="1480" alt="" loading="lazy" decoding="async"></span></span><span class="dev ph m-ph"><span class="reel "><img src="images/meridian-phone-318.webp" srcset="images/meridian-phone-127.webp 127w, images/meridian-phone-159.webp 159w, images/meridian-phone-191.webp 191w, images/meridian-phone-254.webp 254w, images/meridian-phone-318.webp 318w" sizes="auto, 127px" width="1170" height="2400" alt="" loading="lazy" decoding="async"></span></span><span class="wid m-w1"><img src="images/w-meridian-ai-615.webp" srcset="images/w-meridian-ai-246.webp 246w, images/w-meridian-ai-308.webp 308w, images/w-meridian-ai-369.webp 369w, images/w-meridian-ai-492.webp 492w, images/w-meridian-ai-615.webp 615w" sizes="auto, 246px" width="1410" height="513" alt="" loading="lazy" decoding="async"></span><span class="wid m-w2"><img src="images/w-meridian-rate-505.webp" srcset="images/w-meridian-rate-202.webp 202w, images/w-meridian-rate-253.webp 253w, images/w-meridian-rate-303.webp 303w, images/w-meridian-rate-404.webp 404w, images/w-meridian-rate-505.webp 505w" sizes="auto, 202px" width="1140" height="495" alt="" loading="lazy" decoding="async"></span></span></div></div>
+ </div>
+</section>
+<section class="k-ct" id="contact">
+ <div class="k-wrap">
+  <svg class="sk k-sk5" viewBox="0 0 55 55" fill="none" aria-hidden="true"><circle cx="27.500" cy="27.500" r="22" stroke="#476B50" stroke-width="2" stroke-dasharray="4 3"/><circle cx="27.500" cy="27.500" r="10" stroke="#476B50" stroke-width="1.500" stroke-dasharray="3 3"/></svg>
+  <p class="k-hand">Say hello</p>
+  <h2>Let's make complex things feel simple.</h2>
+  <p class="k-ct-in">I'm Usman, a UI/UX designer open to full-time remote roles.</p>
+  <div class="k-ct-row">
+   <span class="k-mail"><a href="mailto:usman.raja1040@gmail.com">usman.raja1040@gmail.com</a><button type="button" id="copyBtn" aria-label="Copy email"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="9" height="9" rx="2"/><path d="M12 6V4.500A1.500 1.500 0 0 0 10.500 3h-6A1.500 1.500 0 0 0 3 4.500v6A1.500 1.500 0 0 0 4.500 12H6"/></svg></button></span>
+   <span class="k-ct-links"><a class="k-bt k-dark" href="Muhammad_Usman_CV.pdf" target="_blank" rel="noopener">Download CV</a><a class="k-bt" href="https://www.linkedin.com/in/muhammad-usman-design/" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+  </div>
+  <p class="k-toast" id="copyToast" role="status"></p>
+  <footer class="k-ft"><span>© 2026 Muhammad Usman</span><span class="k-hand">Sketched in wireframe, finished in colour</span></footer>
+ </div>
+</section>
+</main>
+<script>
+// Project screens only move while they are on screen, and the visitor can pause them
+const scenes=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('run',e.isIntersecting)),{threshold:.15});
+document.querySelectorAll('[data-scene]').forEach(s=>scenes.observe(s));
+const motionBtn=document.getElementById('motionBtn');
+// Promo cover (every case study): plays with sound while on screen and pauses when scrolled away. If the browser blocks sound,
+// it plays silently and the sound comes on with the visitor's first click, tap or key press (unless they chose Mute).
+const promo=document.getElementById('promo'),soundBtn=document.getElementById('soundBtn');let promoSeen=true,soundSet=false,held=false;
+const soundShow=()=>soundBtn.classList.toggle('on',!promo.muted);
+const promoRun=()=>{if(!promo)return;if(!promoSeen||held){promo.pause();return}promo.play().catch(()=>{if(!promo.muted){promo.muted=true;soundShow();promo.play().catch(()=>{})}})};
+if(promo){promo.muted=false;soundShow();
+  new IntersectionObserver(es=>{promoSeen=es[es.length-1].isIntersecting;promoRun()},{threshold:.15}).observe(promo);
+  soundBtn.addEventListener('click',()=>{soundSet=true;promo.muted=!promo.muted;soundShow();promoRun()});
+  const wake=e=>{if(held||soundSet||!promoSeen||!promo.muted||soundBtn.contains(e.target))return;promo.muted=false;
+    promo.play().then(()=>{soundSet=true;soundShow()},()=>{promo.muted=true;soundShow();promo.play().catch(()=>{})})};
+  ['click','keydown','touchend'].forEach(t=>addEventListener(t,wake,true));
+  // Press and hold the video to pause it; it carries on when released. A short delay keeps scroll swipes and quick clicks from stopping it.
+  const vid=promo.parentElement,holdTxt=document.getElementById('holdTxt');let holdT=0,hintT=0,sx=0,sy=0;
+  const hold=()=>{holdT=0;held=true;promo.pause();vid.classList.add('held');holdTxt.textContent='Paused'};
+  const release=()=>{clearTimeout(holdT);holdT=0;if(!held)return;held=false;vid.classList.remove('held');holdTxt.textContent='Hold to pause';promoRun()};
+  vid.addEventListener('pointerdown',e=>{if(e.button||!e.isPrimary||soundBtn.contains(e.target))return;sx=e.clientX;sy=e.clientY;clearTimeout(holdT);holdT=setTimeout(hold,150)});
+  addEventListener('pointermove',e=>{if(holdT&&Math.hypot(e.clientX-sx,e.clientY-sy)>10&&e.pointerType!=='mouse'){clearTimeout(holdT);holdT=0}});
+  ['pointerup','pointercancel','blur'].forEach(t=>addEventListener(t,release));
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)release()});
+  vid.addEventListener('contextmenu',e=>{if(held||holdT)e.preventDefault()});vid.addEventListener('dragstart',e=>e.preventDefault());
+  // the hint shows for the first seconds, then only on mouse-over
+  vid.classList.add('hint');promo.addEventListener('playing',()=>{hintT=hintT||setTimeout(()=>vid.classList.remove('hint'),6000)});}
+function setStill(v){document.body.classList.toggle('still',v);document.getElementById('motionTxt').textContent=v?'Play animations':'Pause animations'}
+if(motionBtn){motionBtn.addEventListener('click',()=>{const v=!document.body.classList.contains('still');setStill(v);try{localStorage.setItem('motionPaused',v?'1':'0')}catch{}});
+  try{if(localStorage.getItem('motionPaused')==='1')setStill(true)}catch{}}
+// Wireframes and screens scale as whole pictures, so nothing inside them shifts
+const fits=[...document.querySelectorAll('.k-fit')];
+const fit=()=>fits.forEach(e=>{const i=e.firstElementChild,wide=innerWidth>=+e.dataset.vp,w=wide?+e.dataset.w:e.classList.contains('k-phone-grid')?486:0;e.classList.toggle('on',wide);i.style.width=w?w+'px':'';i.style.zoom=w?e.clientWidth/w:''});
+fit();addEventListener('resize',fit);new ResizeObserver(fit).observe(document.querySelector('main'));
+// Menu
+const nav=document.getElementById('nav'),toc=document.getElementById('toc');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>50),{passive:true});
+document.addEventListener('click',e=>{if(toc.open&&(!toc.contains(e.target)||e.target.closest('a')))toc.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&toc.open){toc.open=false;toc.querySelector('summary').focus()}});
+// Side tracker: the line fills as you read, the current section is marked
+const rail=document.getElementById('rail'),stops=[...rail.querySelectorAll('a')].map(a=>({a,s:document.querySelector(a.hash)})),ending=document.getElementById('contact');
+const track=()=>{const y=innerHeight*.42,tops=stops.map(o=>o.s.getBoundingClientRect().top-y);let n=tops.filter(v=>v<=0).length-1;
+  const last=stops.length-1,next=n<last?tops[n+1]:stops[last].s.getBoundingClientRect().bottom-y,part=n<0?0:Math.min(1,-tops[n]/(next-tops[n]||1));
+  rail.style.setProperty('--p',n<0?0:Math.min(1,(n+(n<last?part:0))/last));
+  nav.style.setProperty('--read',Math.min(1,scrollY/(document.documentElement.scrollHeight-innerHeight||1)));
+  stops.forEach((o,i)=>{o.a.classList.toggle('past',i<n);o.a.classList.toggle('now',i===n);i===n?o.a.setAttribute('aria-current','true'):o.a.removeAttribute('aria-current')});
+  rail.classList.toggle('off',ending.getBoundingClientRect().top<innerHeight*.75)};
+let due=0;const ask=()=>{if(!due)due=requestAnimationFrame(()=>{due=0;track()})};
+track();addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);addEventListener('load',ask);
+// Sections ease in once
+document.body.classList.add('js-ready');
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0){e.target.classList.add('visible');seen.unobserve(e.target)}}),{rootMargin:'0px 0px 80px 0px'});
+document.querySelectorAll('.k-r').forEach(e=>seen.observe(e));
+// Copy the email address
+const toast=document.getElementById('copyToast');let toastT;
+document.getElementById('copyBtn').addEventListener('click',async()=>{
+  let ok=false;try{await navigator.clipboard.writeText('usman.raja1040@gmail.com');ok=true}catch{const t=document.createElement('textarea');t.value='usman.raja1040@gmail.com';t.style.cssText='position:fixed;opacity:0';document.body.append(t);t.select();try{ok=document.execCommand('copy')}catch{}t.remove()}
+  clearTimeout(toastT);toast.textContent=ok?'Email copied!':'Copy: usman.raja1040@gmail.com';toast.classList.add('show');toastT=setTimeout(()=>toast.classList.remove('show'),3000)});
+</script>
+<script>(()=>{if(self!==top||navigator.webdriver)return;const [h,t,l,u]=["WyJtdWhhbW1hZHVzbWFudXguZ2l0aHViLmlvIl0=", "VGhpcyBpcyBhIGNvcHkuIFRoZSBvcmlnaW5hbCBwb3J0Zm9saW8gaXMgYnkgTXVoYW1tYWQgVXNtYW4u", "U2VlIHRoZSBvcmlnaW5hbA==", "aHR0cHM6Ly9tdWhhbW1hZHVzbWFudXguZ2l0aHViLmlvL3VzbWFuLWRlc2lnbi8="].map(atob),n=location.hostname;if(JSON.parse(h).some(x=>n===x||n===x.replace(/\./g,"-")+".translate.goog"))return;const b=document.createElement("div"),a=document.createElement("a");b.setAttribute("role","note");b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:2147483647;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:center;padding:14px 20px;background:#1F2A24;color:#fff;font:600 16px/1.4 Outfit,Arial,sans-serif;text-align:center";a.href=u;a.textContent=l;a.style.cssText="color:#fff;text-decoration:underline;text-underline-offset:4px";b.append(t,a);document.body.append(b)})()</script>
+</body>
+</html>

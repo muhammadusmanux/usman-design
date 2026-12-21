@@ -1,0 +1,13 @@
+Copyright (c) 2026 Muhammad Usman. All rights reserved.
+
+This website is a personal design portfolio. You are welcome to look at it.
+You may not copy, change, republish, sell or present any part of it as your
+own work (design, text, pictures, videos, logo, CV or code) without written
+permission.
+
+Original website: https://muhammadusmanux.github.io/usman-design/
+
+Not covered by this notice (these belong to their own makers):
+- Outfit, Caveat and the other typefaces, under the SIL Open Font License
+- Tabler Icons, under the MIT License (tabler.io)
+- Names and trademarks of other companies, products and games
